@@ -24,7 +24,7 @@ namespace DynamicContentApp.Service
             _configuration = configuration;
             _inMemoryProvider = inMemoryProvider;
         }
-        public async Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID)
+        public async Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID, string CurrentLanguageID, string CurrentVersionID)
         {
 
             //ViewData["SelectedLayout"] = "_MasterLayout";
@@ -89,7 +89,7 @@ namespace DynamicContentApp.Service
             }
 
         }
-        public void IfModeIsContentDelivery(HomeViewModel HomeViewModel)
+        public void IfModeIsContentDelivery(HomeViewModel HomeViewModel, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
 
@@ -126,7 +126,7 @@ namespace DynamicContentApp.Service
 
                 CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration, _inMemoryProvider);
 
-                 CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3);
+                 CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3,CurrentLanguageID, CurrentVersionID);
                 foreach (var itempsc in PublishQueuelist)
                 {
                     SchemaDeleteModel schemaDeleteModel = dynamicContentDAL.DeleteAssetInPublishQueue(itempsc.ID);

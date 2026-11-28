@@ -9,8 +9,8 @@ namespace DynamicContentApp.Service
 {
     public interface ICMSService
     {
-         Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID);
-        void IfModeIsContentDelivery(HomeViewModel HomeViewModel);
+         Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID, string CurrentLanguageID, string CurrentVersionID);
+        void IfModeIsContentDelivery(HomeViewModel HomeViewModel, string CurrentLanguageID, string CurrentVersionID);
         void SavePageEntireHtmlInDatabase(HomeViewModel HomeViewModel);
     }
 }

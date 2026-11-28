@@ -20,6 +20,7 @@
     const $selectLanguage = $('#ddlLanguage');
     const $selectVersion = $('#ddlVersion');
     const $btnNewVersion = $('#btnNewVersion');
+    const $btnSetPreviewVersion = $('#btnSetPreviewVersion');
     
     getLanguages(optionsData);
     //alert($hdnCurrentSelectAssetItem.val());
@@ -121,6 +122,53 @@
     //}
 });
 
+$btnSetPreviewVersion.on("click", function () {
+               // alert("btnSetPreviewVersion click" );
+               // e.preventDefault(); // This stops the form from submitting and redirecting
+                //e.stopPropagation();
+                  const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');
+                      const $hdn_CurrentLanguage_ID = $('#hdn_CurrentLanguage_ID');
+                       const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
+                    var currentSelectAssetItem = $hdnCurrentSelectAssetItem.val();
+                    var currentLanguageID = $hdn_CurrentLanguage_ID.val();
+                    var currentVersionID = $hdn_CurrentVersion_ID.val();
+                    var defaultLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
+
+                     //alert("btnNewVersion click" );
+                                   //alert(currentSelectAssetItem);
+                                   // alert(currentLanguageID);
+                                   // alert(defaultLanguageID);
+                                   var PreviewVersionId='1';
+
+                      $.ajax({
+                                                             type: "GET",
+                                                              url: "/ContentTree/SetPreviewVersion", // PageName/MethodName
+                                                             //data: JSON.stringify(requestData),
+                                                                         data: { CurrentSelectAssetItem: currentSelectAssetItem, CurrentLanguageID: currentLanguageID, DefaultLanguageID: defaultLanguageID, PreviewVersion: currentVersionID    },
+                                                             contentType: "application/json; charset=utf-8",
+                                                              dataType: "json",
+                                                               async: false,
+                                                             success: function (response) {
+                                                                  PreviewVersionId=response.previewVersionId;
+                                                                 // $('#hdn_CurrentVersion_ID').val(PreviewVersionId);
+                                                               // alert("success");
+                                                              console.log("Success:", response);
+                                                               showAlert("Preview version of selected asset has been set.");
+                                                                ViewContentItem(currentSelectAssetItem) ;
+                                                              
+
+                                                          },
+                                                       error: function (xhr, status, error) {
+                                                            showAlert("Oops! Error while setting preview version of selected asset.");
+                                                              console.error("Error occurred:", error);
+
+                                                          }
+                                                  });
+
+
+
+
+                })
  $btnNewVersion.on("click", function () {
                 //alert("btnNewVersion click" );
                // e.preventDefault(); // This stops the form from submitting and redirecting

@@ -113,14 +113,14 @@ namespace DynamicContentApp.Controllers
 
        
 
-        private void GetAssetData(string AssetItemPath, StringBuilder JsonDataSB, string Area)
+        private void GetAssetData(string AssetItemPath, StringBuilder JsonDataSB, string Area, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
-            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
+            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0)
             {
 
-                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
+                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
                 if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
                 {
                    // JsonDataSB.Append("\"" + Area + "\"" + ":" + "{");
@@ -236,7 +236,7 @@ namespace DynamicContentApp.Controllers
                 // await _cmsService.IfModeIsContentManagement(HomeViewModel, false, PageItemID );
                 CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration, _inMemoryProvider);
 
-                dynamic dynamicObject = CMSServiceDynamic.JsonToModel(AssetItemPathNew);
+                dynamic dynamicObject = CMSServiceDynamic.JsonToModel(AssetItemPathNew, CurrentLanguageID, CurrentVersionID);
 
                 // jsonOutput = JsonConvert.SerializeObject(dynamicObject);
                 jsonOutput = dynamicObject.ToString(Formatting.Indented);
@@ -255,7 +255,7 @@ namespace DynamicContentApp.Controllers
 
         }
             [HttpGet]
-        public IActionResult JsonToModel_old()
+        public IActionResult JsonToModel_old(string CurrentLanguageID, string CurrentVersionID)
         {
 
             string AssetItemPath = "/UniversalCMS/Content/ArticleSite";
@@ -264,7 +264,7 @@ namespace DynamicContentApp.Controllers
             JsonDataSB.Append("{");
 
 
-            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
+            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0)
             {
                 
@@ -279,7 +279,7 @@ namespace DynamicContentApp.Controllers
                 }
                
             }
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count >0)
             {
                 JsonDataSB.Append("\"" + "AssetFields" + "\"" + ":" + "{");
@@ -290,7 +290,7 @@ namespace DynamicContentApp.Controllers
                 JsonDataSB.Append("\"field\":\"none\"},");
             }
            
-            List<AssetItemComponentDetailsModel> AssetItemComponentDetails = dynamicContentDAL.GetAssetItemComponentDetails(AssetItemPath);
+            List<AssetItemComponentDetailsModel> AssetItemComponentDetails = dynamicContentDAL.GetAssetItemComponentDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemComponentDetails != null && AssetItemComponentDetails.Count >0)
             {
                 JsonDataSB.Append("\"" + "ComponentPresentations" + "\"" + ":" + "[");
@@ -300,17 +300,17 @@ namespace DynamicContentApp.Controllers
                     JsonDataSB.Append("\"" + "ComponentPath" + "\"" + ":" + "\"" + AssetItemComponentDetail.ComponentPath + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.ComponentPath != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.ComponentPath, JsonDataSB, "ComponentFields");
+                        GetAssetData(AssetItemComponentDetail.ComponentPath, JsonDataSB, "ComponentFields", CurrentLanguageID, CurrentVersionID);
                     }
                     JsonDataSB.Append("\"" + "LinkedAssetItem" + "\"" + ":" + "\"" + AssetItemComponentDetail.LinkedAssetItem + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.LinkedAssetItem != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.LinkedAssetItem, JsonDataSB, "LinkedItemFields");
+                        GetAssetData(AssetItemComponentDetail.LinkedAssetItem, JsonDataSB, "LinkedItemFields", CurrentLanguageID, CurrentVersionID);
                     }
                     JsonDataSB.Append("\"" + "PlaceholderPath" + "\"" + ":" + "\"" + AssetItemComponentDetail.PlaceholderPath + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.PlaceholderPath != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.PlaceholderPath, JsonDataSB, "PlaceholderFields");
+                        GetAssetData(AssetItemComponentDetail.PlaceholderPath, JsonDataSB, "PlaceholderFields", CurrentLanguageID, CurrentVersionID );
                     }
                     JsonDataSB.Append("\"field\":\"none\"},");
                 }
@@ -624,7 +624,73 @@ namespace DynamicContentApp.Controllers
                 return Ok(false);
             }
         }
+        
+            public IActionResult SetPreviewVersion(string CurrentSelectAssetItem, string CurrentLanguageID, string DefaultLanguageID, int PreviewVersion)
+        {
+            NewVersionInsertModel newVersionInsertModel = new NewVersionInsertModel();
+            List<ContentTreeModel> ContentTreeModellist = new List<ContentTreeModel>();
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            // string DefaultLanguageID = _configuration["DefaultLanguageID"];
+            string isPreviewVersion = dynamicContentDAL.SetPreviewVersion(CurrentSelectAssetItem, CurrentLanguageID, DefaultLanguageID, PreviewVersion);
+            //if (ContentTreeModellist != null && ContentTreeModellist.Count == 0)
+            //{
 
+            //}
+            //if (isInsertSuccess)
+            //{
+            //    return Ok(true);
+            //}
+            //else
+            //{
+            //    return Ok(false);
+            //}
+            if (isPreviewVersion != string.Empty)
+            {
+                newVersionInsertModel.PreviewVersionId = isPreviewVersion;
+                newVersionInsertModel.Status = true;
+
+                return Ok(newVersionInsertModel);
+            }
+            else
+            {
+                newVersionInsertModel.PreviewVersionId = string.Empty;
+                newVersionInsertModel.Status = true;
+                return Ok(newVersionInsertModel);
+            }
+        }
+        public NewVersionInsertModel GetPreviewVersion(string AssetItemPath, string CurrentLanguageID, string DefaultLanguageID, int PreviewVersion)
+        {
+            NewVersionInsertModel newVersionInsertModel = new NewVersionInsertModel();
+            List<ContentTreeModel> ContentTreeModellist = new List<ContentTreeModel>();
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            // string DefaultLanguageID = _configuration["DefaultLanguageID"];
+            string isPreviewVersion = dynamicContentDAL.GetPreviewVersion(AssetItemPath, CurrentLanguageID, DefaultLanguageID, PreviewVersion);
+            //if (ContentTreeModellist != null && ContentTreeModellist.Count == 0)
+            //{
+
+            //}
+            //if (isInsertSuccess)
+            //{
+            //    return Ok(true);
+            //}
+            //else
+            //{
+            //    return Ok(false);
+            //}
+            if (isPreviewVersion != string.Empty)
+            {
+                newVersionInsertModel.PreviewVersionId = isPreviewVersion;
+                newVersionInsertModel.Status = true;
+
+                return newVersionInsertModel;
+            }
+            else
+            {
+                newVersionInsertModel.PreviewVersionId = string.Empty;
+                newVersionInsertModel.Status = true;
+                return newVersionInsertModel;
+            }
+        }
         public IActionResult CreateNewVersion(string CurrentSelectAssetItem, string CurrentLanguageID, string DefaultLanguageID)
         {
             NewVersionInsertModel newVersionInsertModel = new NewVersionInsertModel();
@@ -902,8 +968,8 @@ namespace DynamicContentApp.Controllers
                 versionModel.Text = SelectedVersionText;
                 versionModel.AssetItemId = CurrentSelectAssetItem;
 
-                //HttpContext.Session.SetObject("CurrentVersion", versionModel);
-                //var version = HttpContext.Session.GetObject<VersionModel>("CurrentVersion");
+                HttpContext.Session.SetObject("CurrentVersion", versionModel);
+                var version = HttpContext.Session.GetObject<VersionModel>("CurrentVersion");
 
                 return Ok(true);
                

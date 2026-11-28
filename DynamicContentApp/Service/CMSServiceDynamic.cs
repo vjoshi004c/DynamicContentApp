@@ -43,6 +43,8 @@ namespace DynamicContentApp.Service
         private readonly IViewRenderService _viewRenderService;
         private readonly SystemConfigOptions _options;
         private readonly IConfiguration _configuration;
+        private readonly string defaultVersionID = "1";
+        private readonly string defaultLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
 
         private readonly InMemoryFileProvider  _inMemoryProvider ;
         public CMSServiceDynamic(ILogger<HomeController> logger, IViewRenderService viewRenderService, IControllerRenderService controllerRenderService, SystemConfigOptions options, IConfiguration configuration, InMemoryFileProvider inMemoryProvider)
@@ -73,14 +75,14 @@ namespace DynamicContentApp.Service
 
            // return input.Equals(reencoded, StringComparison.OrdinalIgnoreCase);
         }
-        private void GetAssetData(string AssetItemPath, StringBuilder JsonDataSB, string Area)
+        private void GetAssetData(string AssetItemPath, StringBuilder JsonDataSB, string Area, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
-            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
+            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0)
             {
 
-                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
+                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
                 if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
                 {
                     // JsonDataSB.Append("\"" + Area + "\"" + ":" + "{");
@@ -107,7 +109,8 @@ namespace DynamicContentApp.Service
                             {
                                 AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("MEDIA::", "");
                                 AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                                GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                               // GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
+                                GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, defaultLanguageID, defaultVersionID);
 
                             }
                             else
@@ -119,7 +122,7 @@ namespace DynamicContentApp.Service
                         {
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("LINK::", "");
                             AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                            GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                            GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
                             //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                         }
 
@@ -130,7 +133,7 @@ namespace DynamicContentApp.Service
                             // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName  + "\"" + ":" + "{");
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("DROPDOWN::", "");
                             //GetAssetDataById(AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
-                            GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                            GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                             // JsonDataSB.Append("\"field\":\"none\"},");
                         }
                         // AssetFieldValue = "MILTILIST::E380EB3D-B449-4D12-8F68-5D8911C09136,B7A46571-B683-49EE-8F94-845E7DECEB7B,15EC7D57-6474-4102-9D31-2A121B82E23D,6C72D1C1-2202-46BF-8FFA-A097F40827F6";
@@ -155,7 +158,7 @@ namespace DynamicContentApp.Service
                                     //if (AssetFieldValueArray[i].ToUpper().Contains("MILTILIST::") == true)
                                     //{
                                     //GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName + i.ToString());
-                                    GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                                    GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                                     if (i == AssetFieldValueArray.Length - 1)
                                     {
                                         JsonDataSB.Append("\"field\":\"none\"}");
@@ -184,7 +187,7 @@ namespace DynamicContentApp.Service
             else
             {
                
-                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
+                List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
                 if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
                 {
                     // JsonDataSB.Append("\"" + Area + "\"" + ":" + "{");
@@ -216,8 +219,9 @@ namespace DynamicContentApp.Service
                             {
                                 AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("MEDIA::", "");
                                 AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                                GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
-                                
+                                //GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
+                                GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, defaultLanguageID, defaultVersionID);
+
                             }
                             else
                             {
@@ -230,7 +234,7 @@ namespace DynamicContentApp.Service
                         {
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("LINK::", "");
                             AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                            GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                            GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
                             //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                         }
 
@@ -241,7 +245,7 @@ namespace DynamicContentApp.Service
                             // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName  + "\"" + ":" + "{");
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("DROPDOWN::", "");
                             //GetAssetDataById(AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
-                            GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                            GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                             // JsonDataSB.Append("\"field\":\"none\"},");
                         }
                         // AssetFieldValue = "MILTILIST::E380EB3D-B449-4D12-8F68-5D8911C09136,B7A46571-B683-49EE-8F94-845E7DECEB7B,15EC7D57-6474-4102-9D31-2A121B82E23D,6C72D1C1-2202-46BF-8FFA-A097F40827F6";
@@ -266,7 +270,7 @@ namespace DynamicContentApp.Service
                                     //if (AssetFieldValueArray[i].ToUpper().Contains("MILTILIST::") == true)
                                     //{
                                     //GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName + i.ToString());
-                                    GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                                    GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                                     if (i == AssetFieldValueArray.Length - 1)
                                     {
                                         JsonDataSB.Append("\"field\":\"none\"}");
@@ -310,7 +314,10 @@ namespace DynamicContentApp.Service
 
                             AssetItemPath = AssetItemPath.Replace("MEDIA::", "");
                             AssteLinkPath = GetLinkAndPath(AssetItemPath, ref AssetLinkID);
-                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, Area, result);
+                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, Area, result, CurrentLanguageID, CurrentVersionID);
+                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, Area, result, defaultLanguageID, defaultVersionID);
+
+
                         }
                         else
                         {
@@ -324,7 +331,7 @@ namespace DynamicContentApp.Service
                     {
                         AssetItemPath = AssetItemPath.Replace("LINK::", "");
                         AssteLinkPath = GetLinkAndPath(AssetItemPath, ref AssetLinkID);
-                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, Area, result);
+                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, Area, result, CurrentLanguageID, CurrentVersionID);
                         //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                     }
 
@@ -335,7 +342,7 @@ namespace DynamicContentApp.Service
                         // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName  + "\"" + ":" + "{");
                         AssetItemPath = AssetItemPath.Replace("DROPDOWN::", "");
                         //GetAssetDataById(AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
-                        GetAssetDataById(AssetItemPath, JsonDataSB, Area);
+                        GetAssetDataById(AssetItemPath, JsonDataSB, Area, CurrentLanguageID, CurrentVersionID);
                         // JsonDataSB.Append("\"field\":\"none\"},");
                     }
                     // AssetFieldValue = "MILTILIST::E380EB3D-B449-4D12-8F68-5D8911C09136,B7A46571-B683-49EE-8F94-845E7DECEB7B,15EC7D57-6474-4102-9D31-2A121B82E23D,6C72D1C1-2202-46BF-8FFA-A097F40827F6";
@@ -360,7 +367,7 @@ namespace DynamicContentApp.Service
                                 //if (AssetFieldValueArray[i].ToUpper().Contains("MILTILIST::") == true)
                                 //{
                                 //GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName + i.ToString());
-                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, Area);
+                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, Area, CurrentLanguageID, CurrentVersionID);
                                 if (i == AssetFieldValueArray.Length - 1)
                                 {
                                     JsonDataSB.Append("\"field\":\"none\"}");
@@ -417,7 +424,7 @@ namespace DynamicContentApp.Service
 
         //    // }
         //}
-        private void GetAssetDataMedia(string AssetLinkID, string AssteLinkPath, StringBuilder JsonDataSB, string Area, string result)
+        private void GetAssetDataMedia(string AssetLinkID, string AssteLinkPath, StringBuilder JsonDataSB, string Area, string result, string CurrentLanguageID, string CurrentVersionID)
         {
 
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
@@ -426,7 +433,7 @@ namespace DynamicContentApp.Service
             // {
 
             // List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataByIdFromMediaAndLink(AssetLinkID);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataByIdFromMediaAndLink(AssetLinkID, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
             {
                 JsonDataSB.Append("\"" + Area + "\"" + ":" + "{");
@@ -436,7 +443,7 @@ namespace DynamicContentApp.Service
                 {
                     JsonDataSB.Append("\"" + "AssetID" + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetItemID + "\",");
                     JsonDataSB.Append("\"" + "AssetPath" + "\"" + ":" + "\"" + AssteLinkPath + "\",");
-                    GetAssetData(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                    GetAssetData(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                     // GetAssetData(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, Area);
                     //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                 }
@@ -452,7 +459,7 @@ namespace DynamicContentApp.Service
 
             // }
         }
-        private void GetAssetDataLink(string AssetLinkID, string AssteLinkPath, StringBuilder JsonDataSB, string Area, string result)
+        private void GetAssetDataLink(string AssetLinkID, string AssteLinkPath, StringBuilder JsonDataSB, string Area, string result, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
             // List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
@@ -460,7 +467,7 @@ namespace DynamicContentApp.Service
             // {
 
             // List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataByIdFromMediaAndLink(AssetLinkID);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataByIdFromMediaAndLink(AssetLinkID, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
             {
                 JsonDataSB.Append("\"" + Area + "\"" + ":" + "{");
@@ -488,14 +495,14 @@ namespace DynamicContentApp.Service
             // }
         }
 
-        private void GetAssetDataById(string AssetItemPath, StringBuilder JsonDataSB, string Area)
+        private void GetAssetDataById(string AssetItemPath, StringBuilder JsonDataSB, string Area, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
             //List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
             //if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0)
             // {
 
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataById(AssetItemPath);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataById(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
             {
                 
@@ -506,7 +513,7 @@ namespace DynamicContentApp.Service
                 foreach (var AssetItemFieldDetail in AssetItemFieldDetails)
                 {
                     JsonDataSB.Append("\"" + "AssetID" + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetItemID + "\",");
-                    GetAssetData(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                    GetAssetData(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                   // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                 }
                 JsonDataSB.Append("\"field\":\"none\"},");
@@ -514,14 +521,14 @@ namespace DynamicContentApp.Service
 
             // }
         }
-        private void GetAssetDataByList(string AssetItemPath, StringBuilder JsonDataSB, string Area)
+        private void GetAssetDataByList(string AssetItemPath, StringBuilder JsonDataSB, string Area, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
             //List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
             //if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0)
             // {
 
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataById(AssetItemPath);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetDataById(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails != null && AssetItemFieldDetails.Count > 0)
             {
                 //JsonDataSB.Append("\"" + "Item" + "\"" + ":" + "{");
@@ -548,8 +555,8 @@ namespace DynamicContentApp.Service
                         {
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("MEDIA::", "");
                             AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
-
+                           // GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
+                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, defaultLanguageID, defaultVersionID);
                         }
                         else
                         {
@@ -561,7 +568,7 @@ namespace DynamicContentApp.Service
                     {
                         AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("LINK::", "");
                         AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, CurrentVersionID);
                         //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                     }
 
@@ -572,7 +579,7 @@ namespace DynamicContentApp.Service
                         // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName  + "\"" + ":" + "{");
                         AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("DROPDOWN::", "");
                         //GetAssetDataById(AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
-                        GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                        GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                         // JsonDataSB.Append("\"field\":\"none\"},");
                     }
                     // AssetFieldValue = "MILTILIST::E380EB3D-B449-4D12-8F68-5D8911C09136,B7A46571-B683-49EE-8F94-845E7DECEB7B,15EC7D57-6474-4102-9D31-2A121B82E23D,6C72D1C1-2202-46BF-8FFA-A097F40827F6";
@@ -597,7 +604,7 @@ namespace DynamicContentApp.Service
                                 //if (AssetFieldValueArray[i].ToUpper().Contains("MILTILIST::") == true)
                                 //{
                                 //GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName + i.ToString());
-                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, CurrentVersionID);
                                 if (i == AssetFieldValueArray.Length - 1)
                                 {
                                     JsonDataSB.Append("\"field\":\"none\"}");
@@ -645,16 +652,17 @@ namespace DynamicContentApp.Service
             return AssteLinkPath;
         }
 
-        public dynamic JsonToModel(string AssetItemPath)
+        public dynamic JsonToModel(string AssetItemPath, string CurrentLanguageID, string CurrentVersionID)
         {
-
+            //string defaultVersionID = "1";
+            //string defaultLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
             //string AssetItemPath = "/UniversalCMS/Content/ArticleSite";
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
             StringBuilder JsonDataSB = new StringBuilder();
             JsonDataSB.Append("{");
 
 
-            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath);
+            List<PageItemMasterDetailsModel> PageItemMasterDetails = dynamicContentDAL.GetPageItemMasterDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (PageItemMasterDetails != null && PageItemMasterDetails.Count > 0 && PageItemMasterDetails[0].IsPageItem==false)
             {
               
@@ -672,7 +680,8 @@ namespace DynamicContentApp.Service
                     JsonDataSB.Append("\"MasterPageLayoutPath\"" + ":" + "\"" + PageItemMasterDetail.MasterPageLayoutPath + "\",");
                     if (PageItemMasterDetail != null && PageItemMasterDetail.MasterPageLayoutPath != string.Empty)
                     {
-                        GetAssetData(PageItemMasterDetail.MasterPageLayoutPath, JsonDataSB, "MasterPageLayout");
+                       // GetAssetData(PageItemMasterDetail.MasterPageLayoutPath, JsonDataSB, "MasterPageLayout", CurrentLanguageID, CurrentVersionID);
+                        GetAssetData(PageItemMasterDetail.MasterPageLayoutPath, JsonDataSB, "MasterPageLayout", defaultLanguageID, defaultVersionID);
                     }
 
                     JsonDataSB.Append("\"AssetSchemaID\"" + ":" + "\"" + PageItemMasterDetail.SchemaID + "\",");
@@ -684,12 +693,13 @@ namespace DynamicContentApp.Service
             }
 
            
-            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath);
+            List<AssetItemFieldDetailsModel> AssetItemFieldDetails = dynamicContentDAL.GetAssetItemFieldDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemFieldDetails.Count > 0)
             {
                 JsonDataSB.Append("\",");
             }
             else
+            
             {
                 JsonDataSB.Append("\"}");
                 return JObject.Parse(JsonDataSB.ToString());
@@ -723,7 +733,8 @@ namespace DynamicContentApp.Service
                         {
                             AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("MEDIA::", "");
                             AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                           // GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, defaultVersionID);
+                            GetAssetDataMedia(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, defaultLanguageID, defaultVersionID);
 
                         }
                         else
@@ -736,7 +747,7 @@ namespace DynamicContentApp.Service
                     {
                         AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("LINK::", "");
                         AssteLinkPath = GetLinkAndPath(AssetItemFieldDetail.AssetFieldValue, ref AssetLinkID);
-                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result);
+                        GetAssetDataLink(AssetLinkID, AssteLinkPath, JsonDataSB, AssetItemFieldDetail.AssetFieldName, result, CurrentLanguageID, defaultVersionID);
                         //JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName + "\"" + ":" + "\"" + AssetItemFieldDetail.AssetFieldValue + "\",");
                     }
 
@@ -748,7 +759,7 @@ namespace DynamicContentApp.Service
                        // JsonDataSB.Append("\"" + AssetItemFieldDetail.AssetFieldName  + "\"" + ":" + "{");
                         AssetItemFieldDetail.AssetFieldValue = AssetItemFieldDetail.AssetFieldValue.Replace("DROPDOWN::", "");
                         //GetAssetDataById(AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
-                        GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                        GetAssetDataById(AssetItemFieldDetail.AssetFieldValue, JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, defaultVersionID);
                        // JsonDataSB.Append("\"field\":\"none\"},");
                     }
                    // AssetFieldValue = "MILTILIST::E380EB3D-B449-4D12-8F68-5D8911C09136,B7A46571-B683-49EE-8F94-845E7DECEB7B,15EC7D57-6474-4102-9D31-2A121B82E23D,6C72D1C1-2202-46BF-8FFA-A097F40827F6";
@@ -773,7 +784,7 @@ namespace DynamicContentApp.Service
                                 //if (AssetFieldValueArray[i].ToUpper().Contains("MILTILIST::") == true)
                                 //{
                                 //GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName + i.ToString());
-                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName);
+                                GetAssetDataByList(AssetFieldValueArray[i], JsonDataSB, AssetItemFieldDetail.AssetFieldName, CurrentLanguageID, defaultVersionID);
                                 if (i == AssetFieldValueArray.Length - 1)
                                 {
                                     JsonDataSB.Append("\"field\":\"none\"}");
@@ -808,7 +819,7 @@ namespace DynamicContentApp.Service
           
 
 
-            List<AssetItemComponentDetailsModel> AssetItemComponentDetails = dynamicContentDAL.GetAssetItemComponentDetails(AssetItemPath);
+            List<AssetItemComponentDetailsModel> AssetItemComponentDetails = dynamicContentDAL.GetAssetItemComponentDetails(AssetItemPath, CurrentLanguageID, CurrentVersionID);
             if (AssetItemComponentDetails.Count > 0)
             {
                 JsonDataSB.Append("\"field\":\"none\"},");
@@ -830,17 +841,22 @@ namespace DynamicContentApp.Service
                     JsonDataSB.Append("\"" + "ComponentPath" + "\"" + ":" + "\"" + AssetItemComponentDetail.ComponentPath + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.ComponentPath != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.ComponentPath, JsonDataSB, "ComponentFields");
+                       // GetAssetData(AssetItemComponentDetail.ComponentPath, JsonDataSB, "ComponentFields", CurrentLanguageID, defaultVersionID);
+                        GetAssetData(AssetItemComponentDetail.ComponentPath, JsonDataSB, "ComponentFields", defaultLanguageID, defaultVersionID);
                     }
                     JsonDataSB.Append("\"" + "LinkedAssetItem" + "\"" + ":" + "\"" + AssetItemComponentDetail.LinkedAssetItem + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.LinkedAssetItem != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.LinkedAssetItem, JsonDataSB, "LinkedItemFields");
+
+                         string previewVersionId = dynamicContentDAL.GetPreviewVersion(AssetItemComponentDetail.LinkedAssetItem, CurrentLanguageID, defaultVersionID, 0 );
+                        GetAssetData(AssetItemComponentDetail.LinkedAssetItem, JsonDataSB, "LinkedItemFields", CurrentLanguageID, previewVersionId);
                     }
                     JsonDataSB.Append("\"" + "PlaceholderPath" + "\"" + ":" + "\"" + AssetItemComponentDetail.PlaceholderPath + "\",");
                     if (AssetItemComponentDetail != null && AssetItemComponentDetail.PlaceholderPath != string.Empty)
                     {
-                        GetAssetData(AssetItemComponentDetail.PlaceholderPath, JsonDataSB, "PlaceholderFields");
+                        //GetAssetData(AssetItemComponentDetail.PlaceholderPath, JsonDataSB, "PlaceholderFields", CurrentLanguageID, defaultVersionID);
+                        GetAssetData(AssetItemComponentDetail.PlaceholderPath, JsonDataSB, "PlaceholderFields", defaultLanguageID, defaultVersionID);
+                        
                     }
                     JsonDataSB.Append("\"field\":\"none\"},");
                 }
@@ -897,7 +913,7 @@ namespace DynamicContentApp.Service
             return dynamicObjectN;
 
         }
-        public async Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID)
+        public async Task IfModeIsContentManagement(HomeViewModel HomeViewModel, bool isContentDeliveryError, int PageItemID, string CurrentLanguageID, string CurrentVersionID)
         {
 
             //ViewData["SelectedLayout"] = "_MasterLayout";
@@ -933,7 +949,7 @@ namespace DynamicContentApp.Service
 
            // dynamic dynamicObject = JsonToModel(HomeViewModel.BrowserUrl.Replace("http://localhost:5287", ""));
             //dynamic dynamicObject = JsonToModel(HomeViewModel.BrowserUrl.Replace("https://vjoshi-001-site1.dtempurl.com", ""));
-            dynamic dynamicObject = JsonToModel(HomeViewModel.BrowserUrl.Replace(_options.CurrnetDomainUrl, ""));
+            dynamic dynamicObject = JsonToModel(HomeViewModel.BrowserUrl.Replace(_options.CurrnetDomainUrl, ""), CurrentLanguageID, CurrentVersionID);
 
 
             dynamic AssetFieldsModel = null;
@@ -1077,7 +1093,7 @@ namespace DynamicContentApp.Service
             }
 
         }
-        public void IfModeIsContentDelivery(HomeViewModel HomeViewModel)
+        public void IfModeIsContentDelivery(HomeViewModel HomeViewModel, string CurrentLanguageID, string CurrentVersionID)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
 

@@ -54,7 +54,7 @@ namespace DynamicContentApp.DataLayer
         //private string ConnenctionString = "Data Source=manyapc;Initial Catalog=DynamicContentThird;TrustServerCertificate=True;User ID=sa;Password=vpm031207";
 
        // private string ConnenctionString = "Data Source=sql1001.site4now.net;Initial Catalog=db_acd562_vpmuniversal;User Id=db_acd562_vpmuniversal_admin;Password=Vpm@031207;Encrypt=True;TrustServerCertificate=True;";
-        public List<PageItemMasterDetailsModel> GetPageItemMasterDetails(string AssetItemPath)
+        public List<PageItemMasterDetailsModel> GetPageItemMasterDetails(string AssetItemPath, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -68,6 +68,8 @@ namespace DynamicContentApp.DataLayer
                 SqlCommand cmd = new SqlCommand("dca_curd_page_render", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
                 cmd.Parameters.AddWithValue("@Query", 1);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -105,7 +107,7 @@ namespace DynamicContentApp.DataLayer
             }
         }
 
-        public List<AssetItemFieldDetailsModel> GetAssetItemFieldDetails(string AssetItemPath)
+        public List<AssetItemFieldDetailsModel> GetAssetItemFieldDetails(string AssetItemPath, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -119,6 +121,9 @@ namespace DynamicContentApp.DataLayer
                 SqlCommand cmd = new SqlCommand("dca_curd_page_render", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
+
                 cmd.Parameters.AddWithValue("@Query", 2);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -156,7 +161,7 @@ namespace DynamicContentApp.DataLayer
             }
         }
         
-            public List<AssetItemFieldDetailsModel> GetAssetDataByIdFromMediaAndLink(string AssetItemPath)
+            public List<AssetItemFieldDetailsModel> GetAssetDataByIdFromMediaAndLink(string AssetItemPath,string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -171,6 +176,8 @@ namespace DynamicContentApp.DataLayer
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
                 cmd.Parameters.AddWithValue("@AssetID", AssetItemPath);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
 
                 cmd.Parameters.AddWithValue("@Query", 5);
                 con.Open();
@@ -208,7 +215,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public List<AssetItemFieldDetailsModel> GetAssetDataById(string AssetItemPath)
+        public List<AssetItemFieldDetailsModel> GetAssetDataById(string AssetItemPath, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -223,7 +230,9 @@ namespace DynamicContentApp.DataLayer
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
                 cmd.Parameters.AddWithValue("@AssetID", AssetItemPath);
-                
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
+
                 cmd.Parameters.AddWithValue("@Query", 4);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -260,7 +269,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public List<AssetItemFieldDetailsModel> GetAssetItemFieldDetailsByID(string AssetID)
+        public List<AssetItemFieldDetailsModel> GetAssetItemFieldDetailsByID(string AssetID, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -274,6 +283,8 @@ namespace DynamicContentApp.DataLayer
                 SqlCommand cmd = new SqlCommand("dca_curd_page_render", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetID);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
                 cmd.Parameters.AddWithValue("@Query", 4);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -310,7 +321,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public List<AssetItemComponentDetailsModel> GetAssetItemComponentDetails(string AssetItemPath)
+        public List<AssetItemComponentDetailsModel> GetAssetItemComponentDetails(string AssetItemPath, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -324,6 +335,8 @@ namespace DynamicContentApp.DataLayer
                 SqlCommand cmd = new SqlCommand("dca_curd_page_render", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
                 cmd.Parameters.AddWithValue("@Query", 3);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -592,6 +605,89 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
                 return false;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public string SetPreviewVersion(string CurrentSelectAssetItem, string CurrentLanguageID, string DefaultLanguageID, int PreviewVersion)
+        {
+            SqlConnection con = null;
+            string previewVersionId = string.Empty;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_versions", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@AssetItemID", CurrentSelectAssetItem);
+                cmd.Parameters.AddWithValue("@Language", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@DefaultLanguage", DefaultLanguageID);
+                cmd.Parameters.AddWithValue("@PreviewVersion", PreviewVersion);
+                
+
+                cmd.Parameters.AddWithValue("@Query", 4);
+
+                con.Open();
+
+                //cmd.ExecuteScalar();
+                object result = cmd.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    previewVersionId = Convert.ToString(result);
+                    //Console.WriteLine($"Newly Inserted ID: {newId}");
+                }
+                // result = cmd.ExecuteScalar().ToString();
+                return previewVersionId;
+            }
+            catch (Exception ex)
+            {
+                return string.Empty;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+        public string GetPreviewVersion(string AssetItemPath, string CurrentLanguageID, string DefaultLanguageID, int PreviewVersion)
+        {
+            SqlConnection con = null;
+            string previewVersionId = string.Empty;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_versions", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@AssetItemPath", AssetItemPath);
+                cmd.Parameters.AddWithValue("@Language", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@DefaultLanguage", DefaultLanguageID);
+                cmd.Parameters.AddWithValue("@PreviewVersion", PreviewVersion);
+
+
+                cmd.Parameters.AddWithValue("@Query", 5);
+
+                con.Open();
+
+                //cmd.ExecuteScalar();
+                object result = cmd.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    previewVersionId = Convert.ToString(result);
+                    //Console.WriteLine($"Newly Inserted ID: {newId}");
+                }
+                // result = cmd.ExecuteScalar().ToString();
+                return previewVersionId;
+            }
+            catch (Exception ex)
+            {
+                return string.Empty;
             }
             finally
             {

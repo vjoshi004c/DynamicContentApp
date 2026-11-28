@@ -2,6 +2,7 @@ using DynamicContentApp.DataLayer;
 using DynamicContentApp.JSON;
 using DynamicContentApp.Models;
 using DynamicContentApp.Service;
+using DynamicContentApp.Session;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -40,6 +41,22 @@ namespace DynamicContentApp.Controllers
         [HttpGet]
         public async Task<IActionResult> Start()
         {
+
+            //var  CurrentLanguageID = HttpContext.Session.GetObject<LanguageModel>("CurrentLanguage");
+            //var CurrentVersionID = HttpContext.Session.GetObject<VersionModel>("CurrentVersion
+            string  CurrentLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
+            var CurrentVersionID = "1";
+            if (!String.IsNullOrEmpty(HttpContext.Request.Query["CurrentLanguageID"]))
+            {
+                CurrentLanguageID = HttpContext.Request.Query["CurrentLanguageID"].ToString();
+            }
+           
+            if (!String.IsNullOrEmpty(HttpContext.Request.Query["CurrentVersionID"]))
+            {
+                CurrentVersionID = HttpContext.Request.Query["CurrentVersionID"].ToString();
+               
+            }
+            
             List<WebSiteFinalModel> WebSiteModels;
             HomeViewModel HomeViewModel;
 
@@ -101,15 +118,22 @@ namespace DynamicContentApp.Controllers
                 }
                 HomeViewModel.BrowserUrl = newUrl;
                 HomeViewModel.BrowserInternalAssetPath = newInternalAssetPath;
-                _cmsService.IfModeIsContentDelivery(HomeViewModel);
+                _cmsService.IfModeIsContentDelivery(HomeViewModel, CurrentLanguageID, CurrentVersionID);
             }
             if (_options.ApplicationMode.ToUpper() == ApplicationMode.CONTENT_MANAGEMENT.ToString())
             {
+                Uri uricm = new Uri(urlString);
+                string protocolcm = uricm.Scheme;       // "https"
+                string hostnamecm = uricm.Host;         // "api.example.com"
+                string restPathcm = uricm.AbsolutePath; // "/v1/users/profile"
+                string querycm = uricm.Query;
+                int portcm = uricm.Port;
+                urlString =  urlString.Replace(fullhostname, "");
+                //HomeViewModel.BrowserUrl = urlString;
+                HomeViewModel.BrowserUrl = uricm.AbsolutePath;
 
-                urlString=  urlString.Replace(fullhostname, "");
-                HomeViewModel.BrowserUrl = urlString;
-
-                HomeViewModel.BrowserInternalAssetPath = urlString;
+                //HomeViewModel.BrowserInternalAssetPath = urlString;
+                HomeViewModel.BrowserInternalAssetPath =  uricm.AbsolutePath;
 
                 int PageItemID = 0;
                 if (!String.IsNullOrEmpty(HttpContext.Request.Query["ID"]))
@@ -127,13 +151,13 @@ namespace DynamicContentApp.Controllers
                 // await _cmsService.IfModeIsContentManagement(HomeViewModel, false, PageItemID );
                 CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration, _inMemoryProvider);
 
-                await CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, PageItemID);
+                await CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, PageItemID, CurrentLanguageID, CurrentVersionID);
             }
 
             if (String.IsNullOrEmpty(HomeViewModel.ViewContent))
             {
                 HomeViewModel.ErrorContent = "<div style=\"color:Red\"> <h4> Requested page " + HomeViewModel.BrowserUrl + " not available" + "<h4><div>";
-                await _cmsService.IfModeIsContentManagement(HomeViewModel, true, 3);
+                await _cmsService.IfModeIsContentManagement(HomeViewModel, true, 3, CurrentLanguageID, CurrentVersionID);
 
             }
 

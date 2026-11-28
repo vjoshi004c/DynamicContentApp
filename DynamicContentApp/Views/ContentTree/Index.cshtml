@@ -621,10 +621,14 @@ body {font-family: Arial;}
                           <div style="width:10%;" >
                          <input type="text" id="txtCurrentVersion" name="CurrentVersion" class="fake-disabled-input" style="width:100%">
                          </div>
+                         <div style="width:10%;">
+                        <button id="btnSetPreviewVersion" class="unfake-disabled-button" style="margin-right:2px;">Set Preview verson</button>
+                         </div>
+
                           <div style="width:10%;" >
                          <button id="btnNewVersion" class="unfake-disabled-button">Add new verson</button>
                          </div>
-
+                        
                        
                     </div>
 
@@ -4296,7 +4300,8 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
 
                                var assetpath = $("#hdnAssetPath").val();
                                  //var assetpath = $("#editSchemaForm #txtSchemaPath").val();
-
+                                // $("#btnNewVersion").style.display = "block";
+                                 $("#btnNewVersion").css("display", "block");
                                   if (assetpath.indexOf("/Content/" ) == -1) {
                                  //if (assetpath !=="/UniversalCMS/Content" ||assetpath.indexOf("/Content/" ) == -1) {
                                  // alert("ViewContentItem" + currentitemid + " and assetpath" + assetpath);
@@ -4309,6 +4314,8 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                     //alert(languagetext);
                                     $('#hdn_CurrentLanguage_Text').val(languagetext);
                                      $("#txtCurrentLanguage").val( $('#hdn_CurrentLanguage_Text').val());
+                                     //$("#btnNewVersion").style.display = "none";
+                                       $("#btnNewVersion").css("display", "none");
                                       // $('#hdn_CurrentLanguage_Text').val(languagetext);
                                       // $('#hdn_CurrentVersion_ID').val('1');
                                        
@@ -5332,7 +5339,9 @@ function openCity(evt, cityName) {
         var pathname = window.location.pathname; // e.g., "/current-page"
         var search = window.location.search; // e.g., "?query=exam
        // alert(txtSchemaPath);
-    var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath;
+    //var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath;
+    var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath +'?AssetItemPath=' + txtSchemaPath + '&CurrentLanguageID=' + $('#hdn_CurrentLanguage_ID').val() + '&CurrentVersionID=' + $('#hdn_CurrentVersion_ID').val();
+     
     var newSrc = urlOfPreviewPage;
     //alert(newSrc);
     iframe.src = newSrc;
@@ -5350,7 +5359,7 @@ function openCity(evt, cityName) {
         var pathname = window.location.pathname; // e.g., "/current-page"
          // e.g., "?query=exam
        // alert(txtSchemaPath);
-      var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath;
+      var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath +'?AssetItemPath=' + txtSchemaPath + '&CurrentLanguageID=' + $('#hdn_CurrentLanguage_ID').val() + '&CurrentVersionID=' + $('#hdn_CurrentVersion_ID').val();
      
       window.open(urlOfPreviewPage, '_blank');
        });
