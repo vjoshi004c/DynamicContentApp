@@ -488,6 +488,7 @@ body {font-family: Arial;}
      string EnabledContextMenuAtUniversalCmsNode=Configuration.GetSection("SystemConfig")["EnabledContextMenuAtUniversalCmsNode"]; 
     }
      <input type="hidden" id="hdn_CurrentVersion_ID" value="1" />
+     <input type="hidden" id="hdn_LanguageVersionNotAvailable" value="false" />
       <input type="hidden" id="hdn_CurrentVersion_ID_OnChange" value="false" />
    @*  <input type="hidden" id="hdn_CurrentVersion_ID" value="@entityVersion?.ID.ToString()" /> *@
     <input type="hidden" id="hdn_CurrentVersion_Text" value="@entityVersion?.Text.ToString()" />
@@ -4148,21 +4149,25 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                  }
                  else
                  {
-                            var i, tabcontent, tablinks;
-                            tabcontent = document.getElementsByClassName("tabcontent");
-                            for (i = 0; i < tabcontent.length; i++) {
-                              tabcontent[i].style.display = "none";
-                            }
-                            tablinks = document.getElementsByClassName("tablinks");
-                             for (i = 0; i < tablinks.length; i++) {
-                                              tablinks[i].style.display = "none";
-                             }
-                              $("#txtCurrentVersion").val('None');
+                           // var i, tabcontent, tablinks;
+                           // tabcontent = document.getElementsByClassName("tabcontent");
+                           // for (i = 0; i < tabcontent.length; i++) {
+                           //   tabcontent[i].style.display = "none";
+                           // }
+                           // tablinks = document.getElementsByClassName("tablinks");
+                           //  for (i = 0; i < tablinks.length; i++) {
+                               //               tablinks[i].style.display = "none";
+                            // }
+                            //  $("#txtCurrentVersion").val('None');
                               // const $selectVersion = $('#ddlVersion');
                                //$selectVersion.val("0");
-                                const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
-                                $hdn_CurrentVersion_ID.val("0");
-                             showAlert("Oops! No version available for current selected languagae. To create new version please  click \"Add new version\" button");
+                                 const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
+                                 $hdn_CurrentVersion_ID.val("0");
+                                 const $hdn_hdn_LanguageVersionNotAvailable = $('#hdn_LanguageVersionNotAvailable');
+                                $hdn_hdn_LanguageVersionNotAvailable.val("true");
+
+                             //showAlert("Oops! No version available for current selected languagae. To create new version please  click \"Add new version\" button");
+                              // alert("inside div - ' ");
                  }
 
             },
@@ -4247,7 +4252,9 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                      const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
                                     // alert( $hdn_CurrentLanguage_ID.val());
                                       // alert( currentitemid);
+                                     // alert("inside div - 1' ");
                                     getVersion(optionsVersionData,currentitemid , $hdn_CurrentLanguage_ID.val()) ;
+                                     // alert("inside div - 2' ");
                                      $.each(optionsVersionData, function (index, item) {
                                     // Validate that both value and text exist
                                     if (typeof item.value === "string" && typeof item.text === "string") {
@@ -4294,7 +4301,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                             // innerElement.innerHTML = content+ " {" +currentitemid +"}";
                               // innerElement.innerHTML = "<span style=\"color:#DE2007;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{ Content Tree ID -" +currentitemid +"}</span>";
                                //  innerElement.innerHTML = "<span style=\"color:#DE2007;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{ Content Tree ID -" +currentitemid +"}</span><span style=\" font-size:0.6em !important;font-style:italic !important;\" >[SelectedLanguage -" +$('#hdn_CurrentLanguage_Text').val() +"]</span></span><span style=\" font-size:0.6em !important;font-style:italic !important;\" >[Selected Version -" +$('#hdn_CurrentVersion_ID').val() +"]</span>";
-                                getSchema( currentitemid );
+                                
 
                         //************************* For other section except content to using only englihs lanugage and disabled  multi language and versioning support it*/
 
@@ -4321,14 +4328,11 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                        
                                  }
                                 //************************* For other section except content to using only englihs lanugage and disabled  multi language and versioning support it */
-                                 
-                               openCity1(event, 'content')
-
-                             // alert("ViewContentItem"+ currentitemid);
-                                  //alert($("#editSchemaForm #txtSchemaID").val());
-                                   var assetid = $("#editSchemaForm #txtSchemaID").val();
-                                 getAssetMasterLayoutDetails(assetid);
-                                   getAssetComponentDetails('', assetid)
+                                        //  getSchema( currentitemid );
+                                        // openCity1(event, 'content')
+                                        // var assetid = $("#editSchemaForm #txtSchemaID").val();
+                                        // getAssetMasterLayoutDetails(assetid);
+                                        // getAssetComponentDetails('', assetid)
 
                                     
 
@@ -4344,7 +4348,10 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                     // alert( $hdn_CurrentLanguage_ID.val());
                                        //alert( currentitemid);
                                      //alert( $hdn_CurrentLanguage_ID.val());
+                                       //alert("inside div - 1' ");
                                     getVersion(optionsVersionData,currentitemid , $hdn_CurrentLanguage_ID.val()) ;
+                                      //alert("inside div - 2' ");
+                                      //alert($('#hdn_CurrentVersion_ID').val());
                                      $.each(optionsVersionData, function (index, item) {
                                     // Validate that both value and text exist
                                     if (typeof item.value === "string" && typeof item.text === "string") {
@@ -4396,6 +4403,41 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                   // $hdn_CurrentVersion_ID.val(lastVersion);
                                  $selectVersion.val($hdn_CurrentVersion_ID.val());
                                  innerElement.innerHTML = "<span style=\"color:#DE2007;\">" + content +"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{ Content Tree ID -" +currentitemid +"}</span><span style=\" color:#C19A6B;font-size:0.6em !important;font-style:italic !important;\" >[SelectedLanguage -" +$('#hdn_CurrentLanguage_Text').val() +"]</span></span><span style=\" color:#C19A6B;font-size:0.6em !important;font-style:italic !important;\" >[Selected Version -" +$('#hdn_CurrentVersion_ID').val() +"]</span>";
+                                   getSchema( currentitemid );
+                                        openCity1(event, 'content')
+                                        var assetid = $("#editSchemaForm #txtSchemaID").val();
+                                        getAssetMasterLayoutDetails(assetid);
+                                        getAssetComponentDetails('', assetid);
+                                          const $hdn_hdn_LanguageVersionNotAvailable = $('#hdn_LanguageVersionNotAvailable');
+                                                //$hdn_hdn_LanguageVersionNotAvailable.val("true"); 
+                                        
+
+
+                                    if( $hdn_hdn_LanguageVersionNotAvailable.val()=="true")
+                                        {
+                                           
+                                             //alert($hdn_hdn_LanguageVersionNotAvailable.val());
+                                                    //alert("Oops! No version available for current selected languagae. To create new version please  click \"Add new version\" button");
+                                          
+                                                                        var i, tabcontent, tablinks;
+                                            tabcontent = document.getElementsByClassName("tabcontent");
+                                            for (i = 0; i < tabcontent.length; i++) {
+                                                tabcontent[i].style.display = "none";
+                                            }
+                                            tablinks = document.getElementsByClassName("tablinks");
+                                            for (i = 0; i < tablinks.length; i++) {
+                                                            tablinks[i].style.display = "none";
+                                            }
+                                            $("#txtCurrentVersion").val('None');
+                                            // const $selectVersion = $('#ddlVersion');
+                                            //$selectVersion.val("0");
+                                            const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
+                                            $hdn_CurrentVersion_ID.val("0");
+                                            showAlert("Oops! No version available for current selected languagae. To create new version please  click \"Add new version\" button");
+                                            $hdn_hdn_LanguageVersionNotAvailable.val("false");
+ 
+                                        }  
+                                 
                                  // getSchema( currentitemid );
                                    //openCity1(event, 'content')
                                   // openCity1(event, 'content')
