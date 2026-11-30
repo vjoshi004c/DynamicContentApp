@@ -942,8 +942,69 @@ body {font-family: Arial;}
                     </form>
                     
             </div>
-
+            <div id="movediv" style="display: none; border-style: solid; border-color:#d9d9d9;background-color: #E6E6E6;padding:2em;">
+                    @* <h2>Duplicate selected item - <span></span></h2> *@
+                    <form action="/schema/publish" method="POST" id="moveSchemaForm">
+                        <h2>To Move selected item -  <span></span></h2>
+                       
+                        <p>
+                            <label for="schemaID">Selected Asset Item:</label>
+                            <input type="text" id="txtSchemaID" name="schemaID" class="fake-disabled-input" style="width:500px">
+                        </p>
+                            <p>
+                                <label for="schemaName">Under:</label>
+                                <input type="text" id="txtSchemaName" class="unfake-disabled-input"  name="schemaName" style="width:500px">
+                            </p>
+                            @* <p>
+                               <label for="schemaParent">Asset Parent:</label>
+                                            <input type="text" id="txtSchemaParent" name="schemaParent" class="fake-disabled-input" style="width:500px;">
+                                </p>
+ *@
+                            <h4>Are you sure you want to move the item?  <span></span></h4>  
+                        <p>
+                            
+                            @*  <button  id ="btnAddSchemaFields" onclick="addFieldsSchema()" class="fake-disabled-button" >Add Fields</button> *@
+                            <button id="btnCancelMove" class="unfake-disabled-button" >Cancel</button>
+                            <button id="btnMove" class="unfake-disabled-button" >Move</button>
+                        </p>
+                        @*  <p>Click on the arrow(s) to open or close the tree branches.</p>
+                        <p> <button type="submit">Submit</button></p> *@
+                    </form>
+                    
             </div>
+            <div id="renamediv" style="display: none; border-style: solid; border-color:#d9d9d9;background-color: #E6E6E6;padding:2em;">
+                    @* <h2>Rename selected item - <span></span></h2> *@
+                    <form action="/schema/publish" method="POST" id="renameSchemaForm">
+                        <h2>To Rename selected item -  <span></span></h2>
+                       
+                        <p>
+                            <label for="schemaID">Asset ID:</label>
+                            <input type="text" id="txtSchemaID" name="schemaID" class="fake-disabled-input" style="width:500px">
+                        </p>
+                            <p>
+                                <label for="schemaName">Asset Name:</label>
+                                <input type="text" id="txtSchemaName" class="unfake-disabled-input"  name="schemaName" style="width:500px">
+                            </p>
+                            @* <p>
+                               <label for="schemaParent">Asset Parent:</label>
+                                            <input type="text" id="txtSchemaParent" name="schemaParent" class="fake-disabled-input" style="width:500px;">
+                                </p>
+ *@
+                              <h4>Are you sure you want to rename the item?  <span></span></h4>
+                        <p>
+                           
+                            @*  <button  id ="btnAddSchemaFields" onclick="addFieldsSchema()" class="fake-disabled-button" >Add Fields</button> *@
+                            <button id="btnCancelRename" class="unfake-disabled-button" >Cancel</button>
+                            <button id="btnRename" class="unfake-disabled-button" >Rename</button>
+                        </p> 
+                       
+                        @*  <p>Click on the arrow(s) to open or close the tree branches.</p>
+                        <p> <button type="submit">Submit</button></p> *@
+                    </form>
+                    
+            </div>
+
+            
             <div id="dynamicFormContainer_Edit" class="tabcontent" style="border-style:solid; border-width:thin; border-color:#d9d9d9; padding:2em;display:none;"></div>
            
             <div id="dynamicFormContainer_Edit_AssetFieldDetails" class="tabcontent" style="border-style:solid; border-width:thin; border-color:#d9d9d9; padding:2em;display:none;background-color:#E6E6E6">
@@ -1144,7 +1205,10 @@ body {font-family: Arial;}
                     <li id="publish_li">Publish</li>
                     <li id="remove_li">Remove</li>
                     <li id="duplicate_li">Duplicate</li>
+                      <li id="move_li">Move</li>
                     <li id="refresh_li">Refresh</li>
+                     <li id="rename_li">Rename</li>
+                    
                 </ul>
             </div>
             <input type="hidden" id="hdnChildCount" runat="server" value="0"  />
@@ -1945,6 +2009,110 @@ body {font-family: Arial;}
                                });
 
                   });
+
+                $('#btnCancelMove').on('click', function(e) {
+                        alert("btnCancelMove click");
+                        e.preventDefault();
+                        e.stopPropagation();
+                        var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
+                        showAlert("Alert: Cancellation successful. The Item has not been moved.");
+                        var moveSchemaForm=  $("#moveSchemaForm");
+                        moveSchemaForm.css('display', 'none');
+                        ViewContentItem(txtSchemaID) ;
+                });
+
+                $('#btnMove').on('click', function(e) {
+                     //alert("btnMove click");
+                        e.preventDefault(); 
+                        e.stopPropagation();
+                       // alert("btnMove click");
+                        var moveSchemaForm=  $("#moveSchemaForm");
+                        var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
+                                alert("btnMove - " +txtSchemaID);
+                                   $.ajax({
+                                          type: "GET",
+                                     url: "/Duplicate/MoveAssetItem", // PageName/MethodName
+                                          //data: JSON.stringify(requestData),
+                                                   data: { AssetItemId: txtSchemaID, IsDuplicateSubitems:isDuplicateSubitems},
+                                          contentType: "application/json; charset=utf-8",
+                                           dataType: "json",
+                                          success: function (response) {
+                                                                            if (response == true) {
+                                                                                           showAlert("Alert: Selected asset item  moveed successfully.");
+                                                                                            addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                              duplicateSchemaForm.css('display', 'none');
+                                                                                            ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+
+                                                                             }
+                                                                             else {
+                                                                                            MessageSucess.css('display', 'none');
+                                                                                        MessageError.css('display', 'none');
+                                                                                             MessageError.html("<strong>Opps! Error while moving.</strong>");
+                                                                                            showAlert("Oops! Error while moving selected item.");
+                                                                                             addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                              duplicateSchemaForm.css('display', 'none');
+                                                                                               ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                             }
+                                                                                   
+                                                               },
+                                                            error: function (xhr, status, error) {
+                                                                showAlert("Alert:Oops! Error while moving selected  item.");
+                                                                   console.error("Error occurred:", error);
+                                                               }
+                                        });
+
+                     });
+                     
+                $('#btnCancelRename').on('click', function(e) {
+                        alert("btnCancelRename click");
+                        e.preventDefault();
+                        e.stopPropagation();
+                        var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
+                        showAlert("Alert: Cancellation successful. The Item has not been renamed." +txtSchemaID );
+                        var renameSchemaForm=  $("#renameSchemaForm");
+                        renameSchemaForm.css('display', 'none');
+                        ViewContentItem(txtSchemaID) ;
+                });
+
+                $('#btnRename').on('click', function(e) {
+                        e.preventDefault(); 
+                        e.stopPropagation();
+                        var renameSchemaForm=  $("#renameSchemaForm");
+                        var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
+                                alert("btnRename - " +txtSchemaID);
+                                   $.ajax({
+                                          type: "GET",
+                                         url: "/Duplicate/RenameAssetItem", // PageName/MethodName
+                                          //data: JSON.stringify(requestData),
+                                                   data: { AssetItemId: txtSchemaID, IsDuplicateSubitems:isDuplicateSubitems},
+                                          contentType: "application/json; charset=utf-8",
+                                           dataType: "json",
+                                          success: function (response) {
+                                                                            if (response == true) {
+                                                                                           showAlert("Alert: Selected asset item  renamed successfully.");
+                                                                                            addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                              renameSchemaForm.css('display', 'none');
+                                                                                            ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+
+                                                                             }
+                                                                             else {
+                                                                                            MessageSucess.css('display', 'none');
+                                                                                        MessageError.css('display', 'none');
+                                                                                             MessageError.html("<strong>Opps! Error while renaming.</strong>");
+                                                                                            showAlert("Oops! Error while renaming selected item.");
+                                                                                             addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                              renameSchemaForm.css('display', 'none');
+                                                                                               ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                             }
+                                                                                   
+                                                               },
+                                                            error: function (xhr, status, error) {
+                                                                showAlert("Alert:Oops! Error while renaming selected  item.");
+                                                                   console.error("Error occurred:", error);
+                                                               }
+                                        });
+
+                     });
 
                 $('#btnCancelPublish').on('click', function(e) {
                         e.preventDefault();
@@ -4885,6 +5053,8 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                             removediv.style.display = "none";
                              publishdiv.style.display = "none";
                             duplicatediv.style.display = "none";
+                            movediv.style.display = "none";
+                            renamediv.style.display = "none";
                             refreshdiv.style.display = "none";
                             adddiv.style.display = "none";
         }
@@ -5159,6 +5329,34 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                 $("#duplicateSchemaForm #txtSchemaName").val(content);
                                               const innerElement = removediv.querySelector('h2 span');
                                              //innerElement.innerHTML = content+ " {" +currentitemid +"}";
+                                               innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
+                             
+                        }
+                        if (currentid == 'move_li') {
+                             $("#dynamicFormContainer_Edit_AssetFieldDetails").css("display", "none");
+                                               $("#masterPageDiv").css("display", "none");
+                                                  $("#ComponentPageDiv").css("display", "none");
+                             movediv.style.display = "block";
+                                     $("#moveSchemaForm #txtSchemaID").val(currentitemid);
+                                             var moveSchemaForm=  $("#moveSchemaForm");
+                                             moveSchemaForm.css('display', 'block');
+                                                                                         var content=$("#" +currentitemid).text().trim();
+                                $("#moveSchemaForm #txtSchemaName").val(content);
+                                              const innerElement = movediv.querySelector('h2 span');
+                                               innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
+                             
+                        }
+                        if (currentid == 'rename_li') {
+                             $("#dynamicFormContainer_Edit_AssetFieldDetails").css("display", "none");
+                                               $("#masterPageDiv").css("display", "none");
+                                                  $("#ComponentPageDiv").css("display", "none");
+                             renamediv.style.display = "block";
+                                     $("#renameSchemaForm #txtSchemaID").val(currentitemid);
+                                             var renameSchemaForm=  $("#renameSchemaForm");
+                                             renameSchemaForm.css('display', 'block');
+                                                                                         var content=$("#" +currentitemid).text().trim();
+                                $("#renameSchemaForm #txtSchemaName").val(content);
+                                              const innerElement = renamediv.querySelector('h2 span');
                                                innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
                              
                         }
