@@ -1,0 +1,14 @@
+1.Move - from one location to other -context menu and main menu option plus db sp
+2.Rename -to rename of any item which iwll change its path plus whereever it has been used like in component presentation 
+3.duplicate item - update with all language and version 
+4.content delivery - to fetch asset item page based on language and publish version of it  plus to update at website manger level to get language when check domain of site 
+5.publish functionality - when publish any asset check for its preview/publish version and publishand if it not available get last version of item as publishversion and update  on ispriviewpubvlish as true in db level 
+6.schema - add functionality to multiple inheritance of sub schema's so that all sub schema field and data should apper on assetdetails section  
+7.user management to add user  use asp.net core identity with separate api for it 
+8.role management to add role 
+9.map user with roles 
+10.access of user based on roles for entirey universal cms section like content/layout/schema/media/form/website/version manager
+11form builder -to add form schema and field schema for all type of form fields
+12. dynamically geneate form based on form view and selected fiels property from cms 
+13 submt form and save on separate table in mast and details with each fiels and it's data as row and linked with form id 
+14workflow process- add draft/review/approval workflow and linked with asset item to edit/view or publish access
