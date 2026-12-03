@@ -953,12 +953,22 @@ body {font-family: Arial;}
                         </p>
                         <p>
                                 <label for="txtSchemaName">Selected Asset Item Name:</label>
-                                <input type="text" id="txtSchemaName" class="unfake-disabled-input"  name="schemaName" style="width:500px">
+                                <input type="text" id="txtSchemaName" class="fake-disabled-input"  name="schemaName" style="width:500px">
                             </p>
-                            <p>
+                            @* <p>
                                 <label for="txtMoveAssetID">Location where to move</label>
                                 <input type="text" id="txtMoveAssetID" class="unfake-disabled-input"  name="schemaName" style="width:500px">
-                            </p>
+                            </p> *@
+                                    <p>
+
+                                        <span id="spanmovediv" style="display:block;padding:2em;border:solid;border-width:thin;">
+                                                <label for="txtMoveAssetID">Location where to move:</label>
+                                                <input type="text" id="txtMoveAssetPath" name="AssetItemSchema" value="" class="fake-disabled-input" style="width:400px;"> 
+                                               <!-- <button id="openPopupBtnAssetSchemaEdit" title="To Select Schema Item" parentitem="txtMoveAssetID" parentitemPath="txtMoveAssetPath">...</button>-->
+                                                 <button id="openPopupBtnAssetMove" title="To move asset item" parentitem="txtMoveAssetID" parentitemPath="txtMoveAssetPath">...</button>
+                                                <input type="text" id="txtMoveAssetID" name="AssetItemSchema" value="" class="fake-disabled-input" style="width:400px;display:none;">
+                                                </span>
+                                                 </p>
                             @* <p>
                                <label for="schemaParent">Asset Parent:</label>
                                             <input type="text" id="txtSchemaParent" name="schemaParent" class="fake-disabled-input" style="width:500px;">
@@ -1084,12 +1094,12 @@ body {font-family: Arial;}
                          <input type="hidden" id="hdnParentPath" />
                         <input type="hidden" id="hdnAssetId" />
                         <input type="hidden" id="hdnTitle" />
-                        <span>Select internal path of site page</span>
-                        <input type="text" id="txtSelectedItemPath" value="" style="width:90%;" />
-                        <input type="text" id="txtSelectedItemID" value="" style="width:90%;" />
+                        <span>Path of selected asset item</span>
+                        <input type="text" id="txtSelectedItemPath" value="" class="fake-disabled-input" style="width:90%;" />
+                        <input type="text" id="txtSelectedItemID" value="" class="fake-disabled-input" style="width:90%;" />
             <div style="padding-top:10px">
                              <input type="button" id="btnSelectedItemPath" value="Select" class="unfake-disabled-button" style="float:left;"/>
-                        <input type="button" id="btnSelectedItemPathSchema" value="Select Schema" class="unfake-disabled-button" style="float:left;" />
+                        <input type="button" id="btnSelectedItemPathSchema" value="Select Asset" class="unfake-disabled-button" style="float:left;" />
                           <input type="button" id="btnSelectedItemPathLink" value="Select Link" class="unfake-disabled-button" style="float:left;" />
                             <input type="button" id="btnSelectedItemPathMedia" value="Select Media" class="unfake-disabled-button" style="float:left;" />
                         <input type="button" id="closeModalBtnSecond" value="Close" class="unfake-disabled-button" style="margin-left:5px" />

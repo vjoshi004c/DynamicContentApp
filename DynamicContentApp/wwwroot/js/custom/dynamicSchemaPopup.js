@@ -200,7 +200,41 @@ $(document).ready(function () {
         lookupTree('1049D17E-6C1C-45A9-9B75-5F779B61023E', 'Schema');
         return false;
     });
+    $('#openPopupBtnAssetMove').click(function () {
+       // alert('openPopupBtnAssetMove');
+        $("#lblModelTitle").html('');
+        const currenttitle = this.getAttribute('title');
+        $("#lblModelTitle").html(currenttitle);
+        const parentitem = this.getAttribute('parentitem');
+        $("#hdnParentId").val(parentitem);
 
+        // $("#btnSelectedItemPath").css("visibility", "hidden");
+        // $("#btnSelectedItemPathSchema").css("visibility", "hidden");
+        $("#btnSelectedItemPath").css("display", "none");
+        $("#btnSelectedItemPathSchema").css("display", "none");
+        $("#btnSelectedItemPathLink").css("display", "none");
+        $("#btnSelectedItemPathMedia").css("display", "none");
+        if (parentitem.indexOf('txtMoveAssetID') > -1) {
+            // $("#btnSelectedItemPathSchema").css("visibility", "visible");
+            $("#btnSelectedItemPathSchema").css("display", "block");
+        }
+        
+
+        const parentitemPath = this.getAttribute('parentitemPath');
+        $("#hdnParentPath").val(parentitemPath);
+        // alert($("#" + parentitem).val());
+        const parentitemvalue = $("#" + parentitem).val();
+
+        const parentitemvaluePath = $("#" + parentitemPath).val();
+        $("#txtSelectedItemPath").val(parentitemvaluePath);
+        $("#txtSelectedItemID").val(parentitemvalue);
+
+        //alert(parentitem + parentitemPath + parentitemvalue + parentitemvaluePath);
+        $("#customModal").show();
+        lookupTree('4FDB8DDB-C19C-4DCA-AD64-5C2A52F969DE', 'UnivesalCMS');
+        return false;
+    });
+    
     $('#openPopupBtnAssetSchemaEdit').click(function () {
         //alert('openPopupBtnAssetSchemaAdd');
         $("#lblModelTitle").html('');

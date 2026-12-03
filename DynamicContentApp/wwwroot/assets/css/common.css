@@ -77,7 +77,7 @@
 #myUL1Div {
     width: 100% !important;
 }
-#openPopupBtnAssetSchemaEdit, #openPopupBtnMasterPage, #openPopupBtnComponentName, #openPopupBtnDataSourceName, #openPopupBtnPlaceholderName {
+#openPopupBtnAssetSchemaEdit, #openPopupBtnMasterPage, #openPopupBtnComponentName, #openPopupBtnDataSourceName, #openPopupBtnPlaceholderName, openPopupBtnAssetMove {
     background-color: #B84A04 !important;
     border-style: none !important;
     width: 50px !important;
@@ -128,7 +128,7 @@ label, h2 {
     background-color:white !important;
 }
 
-input[id="txtMasterPageItem"], input[id="txtAssetItemSchemaPathEdit"], input[id="txtAssetItemSchemaPath"] {
+input[id="txtMasterPageItem"], input[id="txtAssetItemSchemaPathEdit"], input[id="txtAssetItemSchemaPath"], input[id="txtMoveAssetPath"] {
     width: 95% !important;
 }
 input[id="username"] {
