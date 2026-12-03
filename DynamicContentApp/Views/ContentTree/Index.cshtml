@@ -948,12 +948,16 @@ body {font-family: Arial;}
                         <h2>To Move selected item -  <span></span></h2>
                        
                         <p>
-                            <label for="schemaID">Selected Asset Item:</label>
-                            <input type="text" id="txtSchemaID" name="schemaID" class="fake-disabled-input" style="width:500px">
+                            <label for="schemaID">Selected Asset Item ID </label>
+                            <input type="text" id="txtAssetID" name="schemaID" class="fake-disabled-input" style="width:500px">
                         </p>
-                            <p>
-                                <label for="schemaName">Under:</label>
+                        <p>
+                                <label for="txtSchemaName">Selected Asset Item Name:</label>
                                 <input type="text" id="txtSchemaName" class="unfake-disabled-input"  name="schemaName" style="width:500px">
+                            </p>
+                            <p>
+                                <label for="txtMoveAssetID">Location where to move</label>
+                                <input type="text" id="txtMoveAssetID" class="unfake-disabled-input"  name="schemaName" style="width:500px">
                             </p>
                             @* <p>
                                <label for="schemaParent">Asset Parent:</label>
@@ -2027,20 +2031,21 @@ body {font-family: Arial;}
                         e.stopPropagation();
                        // alert("btnMove click");
                         var moveSchemaForm=  $("#moveSchemaForm");
-                        var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
-                                alert("btnMove - " +txtSchemaID);
+                        var  txtAssetID = $(this).closest('form').find('input[id="txtAssetID"]').val();
+                         var  txtMoveAssetID = $(this).closest('form').find('input[id="txtMoveAssetID"]').val();
+                                //alert("btnMove - " +txtAssetID +' '+txtMoveAssetID);
                                    $.ajax({
                                           type: "GET",
                                      url: "/Duplicate/MoveAssetItem", // PageName/MethodName
                                           //data: JSON.stringify(requestData),
-                                                   data: { AssetItemId: txtSchemaID, IsDuplicateSubitems:isDuplicateSubitems},
+                                                   data: { AssetItemId: txtAssetID, MoveAssetItemId:txtMoveAssetID},
                                           contentType: "application/json; charset=utf-8",
                                            dataType: "json",
                                           success: function (response) {
                                                                             if (response == true) {
                                                                                            showAlert("Alert: Selected asset item  moveed successfully.");
                                                                                             addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
-                                                                                              duplicateSchemaForm.css('display', 'none');
+                                                                                              moveSchemaForm.css('display', 'none');
                                                                                             ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
 
                                                                              }
@@ -2050,7 +2055,7 @@ body {font-family: Arial;}
                                                                                              MessageError.html("<strong>Opps! Error while moving.</strong>");
                                                                                             showAlert("Oops! Error while moving selected item.");
                                                                                              addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
-                                                                                              duplicateSchemaForm.css('display', 'none');
+                                                                                              moveSchemaForm.css('display', 'none');
                                                                                                ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
                                                                              }
                                                                                    
@@ -2079,20 +2084,24 @@ body {font-family: Arial;}
                         e.stopPropagation();
                         var renameSchemaForm=  $("#renameSchemaForm");
                         var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
-                                alert("btnRename - " +txtSchemaID);
+                        var  txtAssetItemName = $(this).closest('form').find('input[id="txtSchemaName"]').val();
+                               // alert("btnRename - " +txtSchemaID);
                                    $.ajax({
                                           type: "GET",
                                          url: "/Duplicate/RenameAssetItem", // PageName/MethodName
                                           //data: JSON.stringify(requestData),
-                                                   data: { AssetItemId: txtSchemaID, IsDuplicateSubitems:isDuplicateSubitems},
+                                                   data: { AssetItemId: txtSchemaID, AssetItemName:txtAssetItemName},
                                           contentType: "application/json; charset=utf-8",
                                            dataType: "json",
                                           success: function (response) {
                                                                             if (response == true) {
                                                                                            showAlert("Alert: Selected asset item  renamed successfully.");
                                                                                             addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                            //addEventListener_caret_refresh(txtSchemaID );
                                                                                               renameSchemaForm.css('display', 'none');
-                                                                                            ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                                            //ViewContentItem(AssetItemId) ;
+                                                                                          // ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                                           ViewContentItem(txtSchemaID) ;
 
                                                                              }
                                                                              else {
@@ -2101,8 +2110,11 @@ body {font-family: Arial;}
                                                                                              MessageError.html("<strong>Opps! Error while renaming.</strong>");
                                                                                             showAlert("Oops! Error while renaming selected item.");
                                                                                              addEventListener_caret_refresh($('#hdnCurrentSelectAssetParentItem').val() );
+                                                                                              //addEventListener_caret_refresh(txtSchemaID );
                                                                                               renameSchemaForm.css('display', 'none');
-                                                                                               ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                                               //ViewContentItem(AssetItemId) ;
+                                                                                               //ViewContentItem($('#hdnCurrentSelectAssetParentItem').val()) ;
+                                                                                                ViewContentItem(txtSchemaID) ;
                                                                              }
                                                                                    
                                                                },
@@ -5337,7 +5349,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                                $("#masterPageDiv").css("display", "none");
                                                   $("#ComponentPageDiv").css("display", "none");
                              movediv.style.display = "block";
-                                     $("#moveSchemaForm #txtSchemaID").val(currentitemid);
+                                     $("#moveSchemaForm #txtAssetID").val(currentitemid);
                                              var moveSchemaForm=  $("#moveSchemaForm");
                                              moveSchemaForm.css('display', 'block');
                                                                                          var content=$("#" +currentitemid).text().trim();

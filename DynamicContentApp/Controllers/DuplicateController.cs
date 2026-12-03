@@ -1,4 +1,5 @@
 using DynamicContentApp.DataLayer;
+using DynamicContentApp.Filters;
 using DynamicContentApp.JSON;
 using DynamicContentApp.Models;
 using DynamicContentApp.Service;
@@ -44,6 +45,7 @@ namespace DynamicContentApp.Controllers
 
 
         [HttpGet]
+        [TypeFilter(typeof(AuthenticationCheckFilter))] //Because the filter requires dependency injection, apply it using [TypeFilter].
         public IActionResult DuplicateAssetItem(string AssetItemId, bool IsDuplicateSubitems)
         {
 
@@ -71,6 +73,48 @@ namespace DynamicContentApp.Controllers
                     }
                   
                 }
+                return Ok(true);
+            }
+            catch (Exception ex)
+            {
+                return Ok(false);
+            }
+
+        }
+
+        [HttpGet]
+        //[TypeFilter(typeof(AuthenticationCheckFilter))] //Because the filter requires dependency injection, apply it using [TypeFilter].
+        public IActionResult MoveAssetItem(string AssetItemId, string MoveAssetItemId)
+        {
+
+            try
+            {
+                DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+
+                bool isInsertSuccess = dynamicContentDAL.MoveAssetItem(AssetItemId, MoveAssetItemId);
+
+
+                return Ok(isInsertSuccess);
+            }
+            catch (Exception ex)
+            {
+                return Ok(false);
+            }
+
+        }
+        [HttpGet]
+       // [TypeFilter(typeof(AuthenticationCheckFilter))] //Because the filter requires dependency injection, apply it using [TypeFilter].
+        public IActionResult RenameAssetItem(string AssetItemId, string AssetItemName)
+        {
+
+            try
+            {
+                DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+
+                bool isInsertSuccess = dynamicContentDAL.RenameAssetItem(AssetItemId, AssetItemName);
+
+               
+                //}
                 return Ok(true);
             }
             catch (Exception ex)

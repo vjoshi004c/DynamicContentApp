@@ -801,9 +801,10 @@ namespace DynamicContentApp.Controllers
                 }
 
             }
+           string AssetItemTreeID = SchemaID;
             if (AssetItemPath != string.Empty && AssetItemID != string.Empty)
             {
-                bool updateStatus = dynamicContentDAL.UpdateAssetItemPath(AssetItemID, AssetItemPath);
+                bool updateStatus = dynamicContentDAL.UpdateAssetItemPath(AssetItemID, AssetItemPath, AssetItemTreeID);
             }
 
             return Ok(SchemaModellist);
@@ -835,9 +836,10 @@ namespace DynamicContentApp.Controllers
                 }
 
             }
+            string AssetItemTreeID = SchemaID;  
             if (AssetItemPath != string.Empty && AssetItemID != string.Empty)
             {
-                bool updateStatus = dynamicContentDAL.UpdateAssetItemPath(AssetItemID, AssetItemPath);
+                bool updateStatus = dynamicContentDAL.UpdateAssetItemPath(AssetItemID, AssetItemPath, AssetItemTreeID);
             }
 
             string htmlContent =  _viewRenderService.RenderToStringAsync(ControllerViewPath, schemaModel).Result;

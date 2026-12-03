@@ -1518,7 +1518,7 @@ namespace DynamicContentApp.DataLayer
             }
         }
 
-        public bool UpdateAssetItemPath(string AssetItemID, string AssetItemPath)
+        public bool UpdateAssetItemPath(string AssetItemID, string AssetItemPath, string AssetItemTreeID)
         {
             SqlConnection con = null;
             //string result = "";
@@ -1533,7 +1533,9 @@ namespace DynamicContentApp.DataLayer
                 cmd.Parameters.AddWithValue("@SchemaPath", AssetItemPath);
                 cmd.Parameters.AddWithValue("@ParentID", "");
                 cmd.Parameters.AddWithValue("@AssetTypeID", "");
+                cmd.Parameters.AddWithValue("@AssetItemTreeID", AssetItemTreeID);
                 cmd.Parameters.AddWithValue("@Query", 5);
+                
 
                 con.Open();
 
@@ -2003,6 +2005,60 @@ namespace DynamicContentApp.DataLayer
                 cmd.Parameters.AddWithValue("@AssetItemId", AssetItemId);
                 cmd.Parameters.AddWithValue("@IsDuplicateSubitems", IsDuplicateSubitems);
                 cmd.Parameters.AddWithValue("@Query", 2);
+                con.Open();
+
+                cmd.ExecuteScalar();
+                // result = cmd.ExecuteScalar().ToString();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+        public bool MoveAssetItem(string AssetItemId, string MoveAssetItemId)
+        {
+            SqlConnection con = null;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_move_item", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@AssetItemId", AssetItemId);
+                cmd.Parameters.AddWithValue("@MoveUnderParentId", MoveAssetItemId);
+                cmd.Parameters.AddWithValue("@Query", 1);
+                con.Open();
+
+                cmd.ExecuteScalar();
+                // result = cmd.ExecuteScalar().ToString();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+        public bool RenameAssetItem(string AssetItemId, string AssetItemName)
+        {
+            SqlConnection con = null;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_rename_item", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@AssetItemId", AssetItemId);
+                cmd.Parameters.AddWithValue("@AssetItemName", AssetItemName);
+                cmd.Parameters.AddWithValue("@Query", 1);
                 con.Open();
 
                 cmd.ExecuteScalar();

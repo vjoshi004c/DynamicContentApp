@@ -86,7 +86,20 @@ options.Add(context =>
         bool isDuplicate = !string.IsNullOrEmpty(path) && path.ToUpper().Contains("/DUPLICATE");
         if (isDuplicate)
         {
-            context.HttpContext.Request.Path = "/duplicate/DuplicateAssetItem";
+            if (path.ToUpper().Contains("/DUPLICATE/MOVEASSETITEM"))
+                {
+                context.HttpContext.Request.Path = "/duplicate/MoveAssetItem";
+            }
+            if (path.ToUpper().Contains("/DUPLICATE/RENAMEASSETITEM"))
+                {
+                context.HttpContext.Request.Path = "/duplicate/RenameAssetItem";
+            }
+            if (path.ToUpper().Contains("/DUPLICATE/DUPLICATEASSETITEM"))
+                {
+                context.HttpContext.Request.Path = "/duplicate/DuplicateAssetItem";
+
+            }
+
         }
         // if (isLoginFile == true )
         if (isLoginFile ==true && isLoginController == false)
