@@ -883,7 +883,7 @@ body {font-family: Arial;}
 
                     <form action="/schema/publish" method="POST" id="publishSchemaForm">
                         <h2>To publish selected item -  <span></span></h2>
-                        <h4>Are you sure you want to publish the item?  <span></span></h4>
+                       @* <h4>Are you sure you want to publish the item?  <span></span></h4>*@
                         <p>
                             <label for="schemaID">Asset ID:</label>
                             <input type="text" id="txtSchemaID" name="schemaID" class="fake-disabled-input" style="width:500px">
@@ -892,13 +892,26 @@ body {font-family: Arial;}
                                 <label for="schemaName">Asset Name:</label>
                                 <input type="text" id="txtSchemaName" class="fake-disabled-input"  name="schemaName" style="width:500px">
                             </p>
-                        <p>
+                     
                             <p>
-                                <label for="chkIsItemPublishSubitems">Included subitems :</label>
+                                <label for="chkIsItemPublishSubitems">Would you like to included subitems :</label>
                                 <input type="checkbox" id="chkPublishSubitems" class="unfake-disabled-input" name="PublishSubitems" style="width:100px">
                             </p>
+                            
+                            <div id="publish-language-checkbox-container">
+                                <p>
+                                 <label for="chkIsItemPublishSubitems">Select languages:</label>
+                                
+                                </p>
+                                 <label><input style="width:20px;" type="checkbox" name="items" value="ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23"> English_UnitedStates_en-US</label><br>
+                                <label><input style="width:20px;" type="checkbox" name="items" value="D30C8FA2-3680-4080-BEA1-59222A625F26"> Spanish_Spain_es-ES</label><br>
+                                <label><input style="width:20px;" type="checkbox" name="items" value="Item 30C7A471-007F-4437-9D3A-05546529D225"> German_Germany_de-DE </label><br>
+                                <input id="txtSelectedLanguageValues" style="width:100%;background-color:#f4f4f4;font-size:8px;" type="text" name="SelectedLanguageValues" value="" >
+                            </div>
+                             
+                                @*  <p><span id="output">None</span></p>*@
                             @*  <button  id ="btnAddSchemaFields" onclick="addFieldsSchema()" class="fake-disabled-button" >Add Fields</button> *@
-                            <button id="btnCancelPublish" class="unfake-disabled-button" >Cancel</button>
+                            <p><button id="btnCancelPublish" class="unfake-disabled-button" >Cancel</button>
                             <button id="btnPublish" class="unfake-disabled-button" >Publsh</button>
                         </p>
                         @*  <p>Click on the arrow(s) to open or close the tree branches.</p>
@@ -1237,7 +1250,24 @@ body {font-family: Arial;}
     <script src="/js/site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo"></script>
 </body>
 </html>
+<script>
+$(document).ready(function() {
+  // Listen for any selection change inside the container
+  $('#publish-language-checkbox-container').on('change', 'input[type="checkbox"]', function() {
+    
+    // Collect all checked values into a standard JavaScript array
+    const selectedValues = $('#publish-language-checkbox-container input[type="checkbox"]:checked')
+      .map(function() {
+        return $(this).val();
+      })
+      .get();
 
+    // Output the result
+    console.log(selectedValues); 
+    $('#txtSelectedLanguageValues').val(selectedValues.length ? selectedValues.join(', ') : 'None');
+  });
+});
+</script>
     <script>
         $(document).on('click', function(e) {
                 // alert("document click");
@@ -2176,14 +2206,19 @@ body {font-family: Arial;}
 
                             var  txtSchemaID = $(this).closest('form').find('input[id="txtSchemaID"]').val();
                             var isPublishSubitems =$("#publishdiv #chkPublishSubitems").is(':checked'); 
-                               // alert("isPublishSubitems - "+ isPublishSubitems);
+
+                              var  txtSelectedLanguageValues = $(this).closest('form').find('input[id="txtSelectedLanguageValues"]').val();
+
+                            
+                                //alert("isPublishSubitems - "+ isPublishSubitems);
+                                //alert("txtSelectedLanguageValues - "+ txtSelectedLanguageValues);
 
                                //alert('txtSchemaID_'+ txtSchemaID );
                                    $.ajax({
                                           type: "GET",
                                            url: "/publish/PublisAssetInPublishQueue", // PageName/MethodName
                                           //data: JSON.stringify(requestData),
-                                                   data: { AssetItemId: txtSchemaID, IsPublishSubitems:isPublishSubitems},
+                                                   data: { AssetItemId: txtSchemaID, IsPublishSubitems:isPublishSubitems, SelectedLanguageValues: txtSelectedLanguageValues },
                                           contentType: "application/json; charset=utf-8",
                                            dataType: "json",
                                           success: function (response) {

@@ -189,6 +189,12 @@ h2 {
     background-color: rgb(212, 205, 205) !important;
     padding: 2px;
 }
+#publish-language-checkbox-container {
+    background-color: #faf1eb !important;
+   -- border: 1px solid #C19A6B !important;
+    padding: 10px;
+    margin-top: 10px;
+}}
 
 
  

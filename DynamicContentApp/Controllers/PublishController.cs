@@ -41,39 +41,51 @@ namespace DynamicContentApp.Controllers
             _connectionString = _configuration["ConnectionStrings:DefaultConnection"];
         }
         [HttpGet]
-        public IActionResult PublisAssetInPublishQueue(string AssetItemId, bool IsPublishSubitems)
+        public IActionResult PublisAssetInPublishQueue(string AssetItemId, bool IsPublishSubitems, string SelectedLanguageValues)
         {
 
             try
             {
                 DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
 
-                bool isInsertSuccess = dynamicContentDAL.InsertAssetInPublishQueueBuild(AssetItemId, IsPublishSubitems);
-
-                if (IsPublishSubitems == true)
+                if (!string.IsNullOrEmpty(SelectedLanguageValues))
                 {
-                    List<PublishChildrenItem> publishChildrenItem = dynamicContentDAL.GetChildrenItemsToPubish(AssetItemId);
 
-                    //bool isInsertSuccess = false;
+                    string[] SelectedLanguageValuesArray = SelectedLanguageValues.Split(',');
 
-                    if (publishChildrenItem != null && publishChildrenItem.Count > 0)
+                    // Loop through the array
+                    foreach (string languageID in SelectedLanguageValuesArray)
                     {
-                        foreach (PublishChildrenItem item in publishChildrenItem)
+
+
+                        bool isInsertSuccess = dynamicContentDAL.InsertAssetInPublishQueueBuild(AssetItemId, IsPublishSubitems, languageID);
+
+                        if (IsPublishSubitems == true)
                         {
+                            List<PublishChildrenItem> publishChildrenItem = dynamicContentDAL.GetChildrenItemsToPubish(AssetItemId);
 
-                            string AssetChildItemID = item.ID;
-                            isInsertSuccess = dynamicContentDAL.InsertAssetInPublishQueueBuild(AssetChildItemID, IsPublishSubitems);
+                            //bool isInsertSuccess = false;
+
+                            if (publishChildrenItem != null && publishChildrenItem.Count > 0)
+                            {
+                                foreach (PublishChildrenItem item in publishChildrenItem)
+                                {
+
+                                    string AssetChildItemID = item.ID;
+                                    isInsertSuccess = dynamicContentDAL.InsertAssetInPublishQueueBuild(AssetChildItemID, IsPublishSubitems, languageID);
+                                }
+
+                            }
+                            //if (isInsertSuccess)
+                            //{
+                            //    return Ok(true);
+                            //}
+                            //else
+                            //{
+                            //    return Ok(false);
+                            //}
                         }
-
                     }
-                    //if (isInsertSuccess)
-                    //{
-                    //    return Ok(true);
-                    //}
-                    //else
-                    //{
-                    //    return Ok(false);
-                    //}
                 }
                 return Ok(true);
             }

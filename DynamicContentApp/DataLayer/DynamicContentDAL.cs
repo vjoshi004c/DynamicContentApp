@@ -1962,7 +1962,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public bool InsertAssetInPublishQueueBuild(string AssetItemId, bool IsPublishSubitems)
+        public bool InsertAssetInPublishQueueBuild(string AssetItemId, bool IsPublishSubitems, string languageID)
         {
             SqlConnection con = null;
             //string result = "";
@@ -1973,6 +1973,7 @@ namespace DynamicContentApp.DataLayer
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PublishAssetID", AssetItemId);
                 cmd.Parameters.AddWithValue("@IsPublishSubitems", IsPublishSubitems);
+                //cmd.Parameters.AddWithValue("@languageID", languageID);
                 con.Open();
 
                 cmd.ExecuteScalar();
