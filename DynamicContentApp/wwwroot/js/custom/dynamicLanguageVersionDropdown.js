@@ -20,6 +20,7 @@
     const $selectLanguage = $('#ddlLanguage');
     const $selectVersion = $('#ddlVersion');
     const $btnNewVersion = $('#btnNewVersion');
+    const $btnDeleteVersion = $('#btnDeleteVersion');
     const $btnSetPreviewVersion = $('#btnSetPreviewVersion');
     
     getLanguages(optionsData);
@@ -123,7 +124,7 @@
 });
 
 $btnSetPreviewVersion.on("click", function () {
-                alert("btnSetPreviewVersion click" );
+                //alert("btnSetPreviewVersion click" );
                // e.preventDefault(); // This stops the form from submitting and redirecting
                 //e.stopPropagation();
                   const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');
@@ -170,7 +171,7 @@ $btnSetPreviewVersion.on("click", function () {
 
                 })
  $btnNewVersion.on("click", function () {
-                alert("btnNewVersion click" );
+                //alert("btnNewVersion click" );
                // e.preventDefault(); // This stops the form from submitting and redirecting
                 //e.stopPropagation();
                   const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');
@@ -214,6 +215,54 @@ $btnSetPreviewVersion.on("click", function () {
 
 
                 })
+
+    $btnDeleteVersion.on("click", function () {
+    //alert("btnDeleteVersion click" );
+    // e.preventDefault(); // This stops the form from submitting and redirecting
+    //e.stopPropagation();
+        const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');
+            const $hdn_CurrentLanguage_ID = $('#hdn_CurrentLanguage_ID');
+                    const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
+        var currentSelectAssetItem = $hdnCurrentSelectAssetItem.val();
+        var currentLanguageID = $hdn_CurrentLanguage_ID.val();
+         var currentVersion_ID = $hdn_CurrentVersion_ID.val();
+        var defaultLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
+
+            //alert("btnNewVersion click" );
+                       // alert(currentSelectAssetItem);
+                       // alert(currentLanguageID);
+                       // alert(currentVersion_ID);
+                        var LastVersionId='1';
+
+            $.ajax({
+                                                    type: "GET",
+                                                    url: "/ContentTree/DeleteVersion", // PageName/MethodName
+                                                    //data: JSON.stringify(requestData),
+                                                                data: { CurrentSelectAssetItem: currentSelectAssetItem, CurrentLanguageID: currentLanguageID, DefaultLanguageID: defaultLanguageID , CurrentVersionID: currentVersion_ID},
+                                                    contentType: "application/json; charset=utf-8",
+                                                    dataType: "json",
+                                                    async: false,
+                                                    success: function (response) {
+                                                        LastVersionId=response.LastVersionId;
+                                                        $('#hdn_CurrentVersion_ID').val(LastVersionId);
+                                                    // alert("success");
+                                                    console.log("Success:", response);``
+                                                    showAlert("Selected asset item has been deleted.");
+                                                    ViewContentItem(currentSelectAssetItem) ;
+                                                              
+
+                                                },
+                                            error: function (xhr, status, error) {
+                                                showAlert("Oops! Error while deleting selected asset item.");
+                                                    console.error("Error occurred:", error);
+
+                                                }
+                                        });
+
+
+
+
+    })
 
     function getLanguages(optionsData) {
        // alert("getFieldType");

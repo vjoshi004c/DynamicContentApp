@@ -181,7 +181,7 @@ $(document).ready(function() {
       $('.icon-option').on('click', function() {
          // alert("select file menu option");
           var hiddenValue = $('#hdnCurrentSelectAssetItem').val();
-         // alert(hiddenValue);
+          // alert(hiddenValue);
           if(hiddenValue==="")
           {
               showAlert("No asset has been selected. Please select asset item.");
@@ -238,20 +238,23 @@ $(document).ready(function() {
             }
             if(tagvalue.toUpperCase()==="ADDNEWVERSION")
             { 
+                //showAlert("Add New Version COMMING SOON....."); 
                 setupnagivationmenuAddNewVersion(hiddenValue, "addnewversion_li");
                 //showAlert("Add New Version COMMING SOON....."); 
               return;
             }
             if(tagvalue.toUpperCase()==="SETPREVIEWVERSION")
             { 
+               // showAlert("Set Preview Version COMMING SOON.....");
                  setupnagivationmenuAddNewVersion(hiddenValue, "setpreviewversion_li");
                 //showAlert("Set Preview Version COMMING SOON....."); 
               return;
             }
             if(tagvalue.toUpperCase()==="DELETEVERSION")
             { 
+                 showAlert("Delete Version COMMING SOON.....");
                  setupnagivationmenuAddNewVersion(hiddenValue, "deleteversion_li");
-               // showAlert("Delete Version COMMING SOON....."); 
+               // 
               return;
             }
 
@@ -295,7 +298,7 @@ function setupnagivationmenuAddNewVersion(itemid, currentsection) {
     
     const $btnNewVersion = $('#btnNewVersion');
     const $btnSetPreviewVersion = $('#btnSetPreviewVersion');
-    const $btnDeletePreviewVersion = $('#btnDeletePreviewVersion');
+    const $btnDeleteVersion = $('#btnDeleteVersion');
         if (currentsection == 'addnewversion_li') {
             //alert("addnewversion_li");
             $btnNewVersion.trigger("click");
@@ -307,7 +310,7 @@ function setupnagivationmenuAddNewVersion(itemid, currentsection) {
   
         if (currentsection == 'deleteversion_li') {
              //alert("deleteversion_li");
-           $btnDeletePreviewVersion.trigger("click");
+           $btnDeleteVersion.trigger("click");
         }
 }
 

@@ -112,6 +112,8 @@
         public string? Message { get; set; }
         public string? PreviewVersionId { get; set; }
 
+        public string? LastVersionId { get; set; }  
+
     }
 
     public class SchemaFieldType

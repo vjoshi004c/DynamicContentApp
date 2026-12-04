@@ -724,7 +724,39 @@ namespace DynamicContentApp.Controllers
                 return Ok(newVersionInsertModel);
             }
         }
+        public IActionResult DeleteVersion(string CurrentSelectAssetItem, string CurrentLanguageID, string DefaultLanguageID, string CurrentVersionID)
+        {
+            NewVersionInsertModel newVersionInsertModel = new NewVersionInsertModel();
+            List<ContentTreeModel> ContentTreeModellist = new List<ContentTreeModel>();
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            // string DefaultLanguageID = _configuration["DefaultLanguageID"];
+            string lastversionId = dynamicContentDAL.DeleteVersion(CurrentSelectAssetItem, CurrentLanguageID, DefaultLanguageID, CurrentVersionID);
+            //if (ContentTreeModellist != null && ContentTreeModellist.Count == 0)
+            //{
 
+            //}
+            //if (isInsertSuccess)
+            //{
+            //    return Ok(true);
+            //}
+            //else
+            //{
+            //    return Ok(false);
+            //}
+            if (lastversionId != string.Empty)
+            {
+                newVersionInsertModel.LastVersionId = lastversionId;
+                newVersionInsertModel.Status = true;
+
+                return Ok(newVersionInsertModel);
+            }
+            else
+            {
+                newVersionInsertModel.LastVersionId = string.Empty;
+                newVersionInsertModel.Status = true;
+                return Ok(newVersionInsertModel);
+            }
+        }
         public IActionResult InsertAssetItemSchema(string SchemaName, string SchemaPath, string SchemaParent, string AssetTypeID, string AssetItemSchema, string AssetItemSchemaMapped, string CurrentLanguageID, string CurrentVersionID)
         {
             List<ContentTreeModel> ContentTreeModellist = new List<ContentTreeModel>();

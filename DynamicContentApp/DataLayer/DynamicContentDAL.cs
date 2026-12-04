@@ -733,6 +733,46 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
+        public string DeleteVersion(string CurrentSelectAssetItem, string CurrentLanguageID, string DefaultLanguageID, string CurrentVersionID)
+        {
+            SqlConnection con = null;
+            string lastversionId = string.Empty;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_versions", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@AssetItemID", CurrentSelectAssetItem);
+                cmd.Parameters.AddWithValue("@Language", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@DefaultLanguage", DefaultLanguageID);
+                cmd.Parameters.AddWithValue("@VersionID", CurrentVersionID);
+
+                cmd.Parameters.AddWithValue("@Query", 6);
+
+                con.Open();
+
+                //cmd.ExecuteScalar();
+                object result = cmd.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    lastversionId = Convert.ToString(result);
+                    //Console.WriteLine($"Newly Inserted ID: {newId}");
+                }
+                // result = cmd.ExecuteScalar().ToString();
+                return lastversionId;
+            }
+            catch (Exception ex)
+            {
+                return string.Empty;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
         public string InsertSchema(string SchemaName, string SchemaPath, string SchemaParent, string AssetTypeID, string FieldDataSourcePath)
         {
             SqlConnection con = null;
