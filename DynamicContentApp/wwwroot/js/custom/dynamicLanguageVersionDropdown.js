@@ -123,7 +123,7 @@
 });
 
 $btnSetPreviewVersion.on("click", function () {
-               // alert("btnSetPreviewVersion click" );
+                alert("btnSetPreviewVersion click" );
                // e.preventDefault(); // This stops the form from submitting and redirecting
                 //e.stopPropagation();
                   const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');
@@ -170,7 +170,7 @@ $btnSetPreviewVersion.on("click", function () {
 
                 })
  $btnNewVersion.on("click", function () {
-                //alert("btnNewVersion click" );
+                alert("btnNewVersion click" );
                // e.preventDefault(); // This stops the form from submitting and redirecting
                 //e.stopPropagation();
                   const $hdnCurrentSelectAssetItem = $('#hdnCurrentSelectAssetItem');

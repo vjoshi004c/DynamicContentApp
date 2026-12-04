@@ -5652,7 +5652,8 @@ function fullpreview() {
         var pathname = window.location.pathname; // e.g., "/current-page"
          // e.g., "?query=exam
        // alert(txtSchemaPath);
-        var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath;
+        //var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath;
+        var urlOfPreviewPage= protocol+'//'+ host+ txtSchemaPath +'?AssetItemPath=' + txtSchemaPath + '&CurrentLanguageID=' + $('#hdn_CurrentLanguage_ID').val() + '&CurrentVersionID=' + $('#hdn_CurrentVersion_ID').val();
      
             window.open(urlOfPreviewPage, '_blank');
  }

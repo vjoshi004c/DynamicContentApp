@@ -127,6 +127,9 @@ body {
             <li class="menu-item" data-target="tray-settings">
                 <i class="fa-solid fa-gear"></i> Publish
             </li>
+             <li class="menu-item" data-target="tray-version">
+                <i class="fa-solid fa-user"></i> Version
+            </li>
             <li class="menu-item" data-target="tray-profile">
                 <i class="fa-solid fa-user"></i> Help
             </li>
@@ -136,25 +139,30 @@ body {
         <div class="tray-container" style="display: block;">
             <!-- Dashboard Tray -->
             <div id="tray-dashboard" class="tray-content" style="display: flex;">
-                <a href="#" class="icon-option" tag="Create" ><i class="fa-solid fa-chart-line"></i><img src="/images/icon/createicon.png" alt="create itenm" style="width:30px;height:30px"><span>Create </span></a>
-                <a href="#" class="icon-option" tag="Remove"  ><i class="fa-solid fa-chart-pie"></i><img src="/images/icon/removeicon.png" alt="create itenm" style="width:30px;height:30px"><span>Remove</span></a>
-            <a href="#" class="icon-option" tag="Duplicate"><i class="fa-solid fa-bell"></i> <img src="/images/icon/dupIcon.png" alt="create" " itenm" style="width:30px;height:30px"><span>Duplicate</span></a>
-		   <a href="#" class="icon-option" tag="Refresh"  ><i class="fa-solid fa-bell"></i><img src="/images/icon/refreshicon.png" alt="create itenm" style="width:30px;height:30px"><span>Refresh</span></a>
+                <a href="#" class="icon-option" tag="Create" ><i class="fa-solid fa-chart-line"></i><img src="/images/icon/createicont.png" alt="create itenm" style="width:30px;height:30px"><span>Create </span></a>
+                <a href="#" class="icon-option" tag="Remove"  ><i class="fa-solid fa-chart-pie"></i><img src="/images/icon/removeicont.png" alt="create itenm" style="width:30px;height:30px"><span>Remove</span></a>
+            <a href="#" class="icon-option" tag="Duplicate"><i class="fa-solid fa-bell"></i> <img src="/images/icon/dupIcont.png" alt="create" " itenm" style="width:30px;height:30px"><span>Duplicate</span></a>
+		   <a href="#" class="icon-option" tag="Refresh"  ><i class="fa-solid fa-bell"></i><img src="/images/icon/refreshicont.png" alt="create itenm" style="width:30px;height:30px"><span>Refresh</span></a>
 
             </div>
             
             <!-- Settings Tray -->
             <div id="tray-settings" class="tray-content">
-                <a href="#" class="icon-option" tag="Publish"  ><i class="fa-solid fa-lock"></i><img src="/images/icon/pIcon.png" alt="create itenm" style="width:30px;height:30px"><span>Publish </span></a>
-               <a href="#" class="icon-option" tag="Preview"  ><i class="fa-solid fa-wallet"></i><img src="/images/icon/previewIcon.png" icon.png" alt="create itenm" style="width:30px;height:30px"> <span>Preview</span></a>
+                <a href="#" class="icon-option" tag="Publish"  ><i class="fa-solid fa-lock"></i><img src="/images/icon/pIcont.png" alt="create itenm" style="width:30px;height:30px"><span>Publish </span></a>
+               <a href="#" class="icon-option" tag="Preview"  ><i class="fa-solid fa-wallet"></i><img src="/images/icon/previewIcont.png" icon.png" alt="create itenm" style="width:30px;height:30px"> <span>Preview</span></a>
                
             </div>
-
+            <div id="tray-version" class="tray-content">
+              <a href="#" class="icon-option" tag="AddNewVersion"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/addnewvesiont.png" alt="create itenm" style="width:30px;height:30px"> <span>Add New Version </span></a>
+                <a href="#" class="icon-option" tag="SetPreviewVersion"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/setpreviewversiont.png" alt="create itenm" style="width:30px;height:30px"><span>Set Preview Version</span></a>
+                <a href="#" class="icon-option" tag="DeleteVersion"  ><i class="fa-solid fa-id-card"></i><img src="/images/icon/deleteversiont.png" alt="create itenm" style="width:30px;height:30px"><span>Delete Version</span></a>
+              
+            </div>
             <!-- Profile Tray -->
             <div id="tray-profile" class="tray-content">
-              <a href="#" class="icon-option" tag="ToursGuidedWalkthroughs"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/walkthroughIcon.png" alt="create itenm" style="width:30px;height:30px"> <span>Tours/Guided Walkthroughs</span></a>
-                <a href="#" class="icon-option" tag="Documentation"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/documentationIcon.png" alt="create itenm" style="width:30px;height:30px"><span>Documentation</span></a>
-                <a href="#" class="icon-option" tag="AboutUniversalCMS"  ><i class="fa-solid fa-id-card"></i><img src="/images/icon/aboutIcon.png" alt="create itenm" style="width:30px;height:30px"><span>About Universal CMS</span></a>
+              <a href="#" class="icon-option" tag="ToursGuidedWalkthroughs"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/walkthroughIcont.png" alt="create itenm" style="width:30px;height:30px"> <span>Tours/Guided Walkthroughs</span></a>
+                <a href="#" class="icon-option" tag="Documentation"  ><i class="fa-solid fa-id-card"></i> <img src="/images/icon/documentationIcont.png" alt="create itenm" style="width:30px;height:30px"><span>Documentation</span></a>
+                <a href="#" class="icon-option" tag="AboutUniversalCMS"  ><i class="fa-solid fa-id-card"></i><img src="/images/icon/aboutIcont.png" alt="create itenm" style="width:30px;height:30px"><span>About Universal CMS</span></a>
               
             </div>
         </div>
@@ -228,6 +236,24 @@ $(document).ready(function() {
                 showAlert("ABOUT UNIVERSAL CMS COMMING SOON....."); 
               return;
             }
+            if(tagvalue.toUpperCase()==="ADDNEWVERSION")
+            { 
+                setupnagivationmenuAddNewVersion(hiddenValue, "addnewversion_li");
+                //showAlert("Add New Version COMMING SOON....."); 
+              return;
+            }
+            if(tagvalue.toUpperCase()==="SETPREVIEWVERSION")
+            { 
+                 setupnagivationmenuAddNewVersion(hiddenValue, "setpreviewversion_li");
+                //showAlert("Set Preview Version COMMING SOON....."); 
+              return;
+            }
+            if(tagvalue.toUpperCase()==="DELETEVERSION")
+            { 
+                 setupnagivationmenuAddNewVersion(hiddenValue, "deleteversion_li");
+               // showAlert("Delete Version COMMING SOON....."); 
+              return;
+            }
 
            });
 
@@ -261,5 +287,28 @@ $(document).ready(function() {
             $trayContainer.slideDown(300);
         }
     });
+
+
 });
+function setupnagivationmenuAddNewVersion(itemid, currentsection) {
+   // alert("setupnagivationmenu function called with itemid: " + itemid + " and currentsection: " + currentsection);
+    
+    const $btnNewVersion = $('#btnNewVersion');
+    const $btnSetPreviewVersion = $('#btnSetPreviewVersion');
+    const $btnDeletePreviewVersion = $('#btnDeletePreviewVersion');
+        if (currentsection == 'addnewversion_li') {
+            //alert("addnewversion_li");
+            $btnNewVersion.trigger("click");
+        }
+        if (currentsection == 'setpreviewversion_li') {
+             //alert("setpreviewversion_li");
+             $btnSetPreviewVersion.trigger("click");
+        }   
+  
+        if (currentsection == 'deleteversion_li') {
+             //alert("deleteversion_li");
+           $btnDeletePreviewVersion.trigger("click");
+        }
+}
+
 </script>
