@@ -897,18 +897,18 @@ body {font-family: Arial;}
                                 <label for="chkIsItemPublishSubitems">Would you like to included subitems :</label>
                                 <input type="checkbox" id="chkPublishSubitems" class="unfake-disabled-input" name="PublishSubitems" style="width:100px">
                             </p>
-                            
+                            <p>
+                                <label>Select Language:</label>
+
+                            </p>
                             <div id="publish-language-checkbox-container">
-                                <p>
-                                 <label for="chkIsItemPublishSubitems">Select languages:</label>
                                 
-                                </p>
                                  <label><input style="width:20px;" type="checkbox" name="items" value="ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23"> English_UnitedStates_en-US</label><br>
                                 <label><input style="width:20px;" type="checkbox" name="items" value="D30C8FA2-3680-4080-BEA1-59222A625F26"> Spanish_Spain_es-ES</label><br>
                                 <label><input style="width:20px;" type="checkbox" name="items" value="Item 30C7A471-007F-4437-9D3A-05546529D225"> German_Germany_de-DE </label><br>
-                                <input id="txtSelectedLanguageValues" style="width:100%;background-color:#f4f4f4;font-size:8px;" type="text" name="SelectedLanguageValues" value="" >
+                               
                             </div>
-                             
+                              <input id="txtSelectedLanguageValues" style="width:100%;background-color:#f4f4f4;font-size:8px;" type="text" name="SelectedLanguageValues" value="" >
                                 @*  <p><span id="output">None</span></p>*@
                             @*  <button  id ="btnAddSchemaFields" onclick="addFieldsSchema()" class="fake-disabled-button" >Add Fields</button> *@
                             <p><button id="btnCancelPublish" class="unfake-disabled-button" >Cancel</button>
@@ -1264,7 +1264,7 @@ $(document).ready(function() {
 
     // Output the result
     console.log(selectedValues); 
-    $('#txtSelectedLanguageValues').val(selectedValues.length ? selectedValues.join(', ') : 'None');
+    $('#txtSelectedLanguageValues').val(selectedValues.length ? selectedValues.join(', ') : '');
   });
 });
 </script>
@@ -2208,9 +2208,17 @@ $(document).ready(function() {
                             var isPublishSubitems =$("#publishdiv #chkPublishSubitems").is(':checked'); 
 
                               var  txtSelectedLanguageValues = $(this).closest('form').find('input[id="txtSelectedLanguageValues"]').val();
-
+                                    
+                                   // if (!val || val.trim() === '') 
+                              if (!txtSelectedLanguageValues || txtSelectedLanguageValues.trim().length === 0) 
+                              //if(txtSelectedLanguageValues === "")
+                                    {
+                                                 // alert("txtSelectedLanguageValues - "+ txtSelectedLanguageValues);
+                                     showAlert("No Languages selected.Please select at least one language.");
+                                        return;
+                                    }
                             
-                                //alert("isPublishSubitems - "+ isPublishSubitems);
+                               // alert("isPublishSubitems - "+ isPublishSubitems);
                                 //alert("txtSelectedLanguageValues - "+ txtSelectedLanguageValues);
 
                                //alert('txtSchemaID_'+ txtSchemaID );
@@ -5269,8 +5277,28 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                               //          $("#deleteSchemaForm #lblEditMessageSucess").val('');
                               //           $("#deleteSchemaForm #lblEditMessageError").val('');
                                      $("#publishSchemaForm #txtSchemaID").val(currentitemid);
-                               //alert($("#addSchemaForm #lblEditMessageSucess").val());
 
+                                      $("#publishSchemaForm #txtSelectedLanguageValues").val("");
+                               //alert($("#addSchemaForm #lblEditMessageSucess").val());
+                                 const optionsData = [
+                                                {  }
+                                                ]; 
+                                  getLanguages(optionsData);
+                                           $("#publishSchemaForm #publish-language-checkbox-container").empty(); // Clear previous checkboxes
+                                  $.each(optionsData, function (index, item) {
+                                    if (typeof item.value === "string" && typeof item.text === "string") {
+                                        // $("<option>", {
+                                        //     value: item.value,
+                                        //     text: item.text
+                                        // }).appendTo($selectLanguage);
+                                       
+                                        $("#publishSchemaForm #publish-language-checkbox-container").append("<label><input style=\"width:20px;\" type=\"checkbox\" name=\"items\" value=\"" + item.value + "\"> " + item.text + "</label><br>");
+                                        //$("#publishSchemaForm #publish-language-checkbox-container").html("<label><input style=\"width:20px;\" type=\"checkbox\" name=\"items\" value=\"ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23\"> English_UnitedStates_en-US</label><br>");
+           
+                                    }
+                                });
+
+                                
 
                                              var MessageSucess=  $("#lblPublishMessageSucess");
                                              var MessageError=  $("#lblPublishMessageError");
@@ -5770,7 +5798,35 @@ function fullpreview() {
             $("#btnContent").trigger("click");
         }
     }
-    
+             function getLanguages(optionsData) {
+               // alert("getFieldType");
+
+                $.ajax({
+                    type: "GET",
+                    url: "/ContentTree/GetLanguages", // PageName/MethodName
+                    //data: JSON.stringify(requestData),
+                    data: {},
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    async: false,
+                    success: function (response) {
+                        //alert(response.message + " Status is: " + response.status);
+                        //alert("Total records received: " + response.length);
+                        $.each(response, function (index, record) {
+                            const newElement = "{ value:\"" + record.id + "\", text: \"" + record.language +"("+ record.code +" - "+ record.marketRegion +")\"}";
+                            let newItem = { value: record.id, text: record.language };
+                            optionsData.push(newItem);
+
+                        });
+
+                    },
+                    error: function (xhr, status, error) {
+
+                        console.error("Error occurred:", error);
+                        alert("Error occurred:" + error);
+                    }
+                });
+            }
 </script>
 
 <!-- end html editor related-->
