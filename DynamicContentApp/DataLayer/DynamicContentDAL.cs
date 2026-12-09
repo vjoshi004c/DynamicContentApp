@@ -1973,7 +1973,7 @@ namespace DynamicContentApp.DataLayer
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PublishAssetID", AssetItemId);
                 cmd.Parameters.AddWithValue("@IsPublishSubitems", IsPublishSubitems);
-                //cmd.Parameters.AddWithValue("@languageID", languageID);
+                cmd.Parameters.AddWithValue("@languageID", languageID);
                 con.Open();
 
                 cmd.ExecuteScalar();

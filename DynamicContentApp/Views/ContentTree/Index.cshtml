@@ -623,11 +623,13 @@ body {font-family: Arial;}
                          <input type="text" id="txtCurrentVersion" name="CurrentVersion" class="fake-disabled-input" style="width:100%">
                          </div>
                          <div style="width:10%;">
-                        <button id="btnSetPreviewVersion" class="unfake-disabled-button" style="margin-right:2px;">Set Preview verson</button>
+                            <button id="btnSetPreviewVersion" class="unfake-disabled-button" style="margin-right:2px;">Set Preview verson</button>
                          </div>
 
                           <div style="width:10%;" >
                          <button id="btnNewVersion" class="unfake-disabled-button" style="margin-right:2px;">Add new verson</button>
+                          </div>
+                        <div style="width:10%;">
                          <button id="btnDeleteVersion" class="unfake-disabled-button" style="margin-right:2px;">Delete Version</button>
                          </div>
                         
@@ -5279,7 +5281,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                      $("#publishSchemaForm #txtSchemaID").val(currentitemid);
 
                                       $("#publishSchemaForm #txtSelectedLanguageValues").val("");
-                               //alert($("#addSchemaForm #lblEditMessageSucess").val());
+                               alert($("#addSchemaForm #lblEditMessageSucess").val());
                                  const optionsData = [
                                                 {  }
                                                 ]; 
@@ -5520,29 +5522,65 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                                  innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" > {ContentTree ID -" +currentitemid +"}</span>";
 
                         }
-                        if (currentid == 'publish_li') {
-                              $("#dynamicFormContainer_Edit_AssetFieldDetails").css("display", "none");
-                                               $("#masterPageDiv").css("display", "none");
-                                                  $("#ComponentPageDiv").css("display", "none");
-                             publishdiv.style.display = "block";
+                        // if (currentid == 'publish_li') {
+                        //       $("#dynamicFormContainer_Edit_AssetFieldDetails").css("display", "none");
+                        //                        $("#masterPageDiv").css("display", "none");
+                        //                           $("#ComponentPageDiv").css("display", "none");
+                        //      publishdiv.style.display = "block";
                             
-                                     $("#publishSchemaForm #txtSchemaID").val(currentitemid);
-                                             var MessageSucess=  $("#lblPublishMessageSucess");
-                                             var MessageError=  $("#lblPublishMessageError");
-                                             var deleteSchemaForm=  $("#publishSchemaForm");
-                                             deleteSchemaForm.css('display', 'block');
-                                              MessageSucess.css('display', 'none');
-                                              MessageError.css('display', 'none');
-                                              MessageSucess.html("");
-                                                MessageError.html("");                                              
-                                            // var content=$("#" +currentitemid).html();
-                                              var content=$("#" +currentitemid).text().trim();
-                                             $("#publishSchemaForm #txtSchemaName").val(content);
+                        //              $("#publishSchemaForm #txtSchemaID").val(currentitemid);
+                        //                      var MessageSucess=  $("#lblPublishMessageSucess");
+                        //                      var MessageError=  $("#lblPublishMessageError");
+                        //                      var deleteSchemaForm=  $("#publishSchemaForm");
+                        //                      deleteSchemaForm.css('display', 'block');
+                        //                       MessageSucess.css('display', 'none');
+                        //                       MessageError.css('display', 'none');
+                        //                       MessageSucess.html("");
+                        //                         MessageError.html("");                                              
+                        //                     // var content=$("#" +currentitemid).html();
+                        //                       var content=$("#" +currentitemid).text().trim();
+                        //                      $("#publishSchemaForm #txtSchemaName").val(content);
 
-                                              const innerElement = publishdiv.querySelector('h2 span');
-                                             //innerElement.innerHTML = content+ " {" +currentitemid +"}";
-                                               innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
+                        //                       const innerElement = publishdiv.querySelector('h2 span');
+                        //                      //innerElement.innerHTML = content+ " {" +currentitemid +"}";
+                        //                        innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
                              
+
+                        // }
+
+                        if (currentid == 'publish_li') {
+                                    $("#dynamicFormContainer_Edit_AssetFieldDetails").css("display", "none");
+                                       $("#masterPageDiv").css("display", "none");
+                                        $("#ComponentPageDiv").css("display", "none");
+                                        publishdiv.style.display = "block";
+                                        $("#publishSchemaForm #txtSchemaID").val(currentitemid);
+
+                                        $("#publishSchemaForm #txtSelectedLanguageValues").val("");
+                                        //alert($("#addSchemaForm #lblEditMessageSucess").val());
+                                        const optionsData = [
+                                                            {  }
+                                                            ]; 
+                                        getLanguages(optionsData);
+                                        $("#publishSchemaForm #publish-language-checkbox-container").empty(); // Clear previous checkboxes
+                                        $.each(optionsData, function (index, item) {
+                                        if (typeof item.value === "string" && typeof item.text === "string") {
+                                                $("#publishSchemaForm #publish-language-checkbox-container").append("<label><input style=\"width:20px;\" type=\"checkbox\" name=\"items\" value=\"" + item.value + "\"> " + item.text + "</label><br>");
+                                                //$("#publishSchemaForm #publish-language-checkbox-container").html("<label><input style=\"width:20px;\" type=\"checkbox\" name=\"items\" value=\"ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23\"> English_UnitedStates_en-US</label><br>");
+                                            }
+                                    });
+                                 var MessageSucess=  $("#lblPublishMessageSucess");
+                                 var MessageError=  $("#lblPublishMessageError");
+                                 var deleteSchemaForm=  $("#publishSchemaForm");
+                                 deleteSchemaForm.css('display', 'block');
+                                  MessageSucess.css('display', 'none');
+                                  MessageError.css('display', 'none');
+                                  MessageSucess.html("");
+                                    MessageError.html("");
+                                  var content=$("#" +currentitemid).text().trim();
+                                 $("#publishSchemaForm #txtSchemaName").val(content);
+                                  const innerElement = publishdiv.querySelector('h2 span');
+                                   innerElement.innerHTML = "<span style=\"color:red;\">" + content+"</span> <span style=\" font-size:0.6em !important;font-style:italic !important;\" >{" +currentitemid +"}</span>";
+     
 
                         }
                         if (currentid == 'remove_li') {
