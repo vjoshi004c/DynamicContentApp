@@ -36,6 +36,31 @@
     <!-- jQuery Timepicker Addon -->
     @* <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css"> *@
+    
+    <!!-- progress bar -->
+    <style>
+   /*  #progressBar {
+      width: 400px;
+      height: 30px;
+      margin: 20px;
+    } */
+    /* #progressbar {
+      margin: 100px auto; 
+      width: 500px;
+      height: 10px;
+      background-color: #6F4E37 !important; 
+      border: 1px solid black;
+    }
+
+    #progressbar .ui-progressbar-value {
+      background-color: darkgreen !important; 
+    }
+  
+    #progressbar .ui-progressbar {
+      background-color: darkblue !important;
+    } */
+  </style>
+    
     <!!-- htmleditor style -->
     <style>
         .modern-file-input::file-selector-button {
@@ -882,7 +907,7 @@ body {font-family: Arial;}
             </div>
 
              <div id="publishdiv" style="display:none; border-style:solid; border-color:#f4f4f4;background-color:#E6E6E6;padding:2em;">
-
+                        <div id="progressBar" style="display:block"></div>
                     <form action="/schema/publish" method="POST" id="publishSchemaForm">
                         <h2>To publish selected item -  <span></span></h2>
                        @* <h4>Are you sure you want to publish the item?  <span></span></h4>*@
@@ -916,6 +941,7 @@ body {font-family: Arial;}
                             <p><button id="btnCancelPublish" class="unfake-disabled-button" >Cancel</button>
                             <button id="btnPublish" class="unfake-disabled-button" >Publsh</button>
                         </p>
+                        
                         @*  <p>Click on the arrow(s) to open or close the tree branches.</p>
                         <p> <button type="submit">Submit</button></p> *@
                     </form>
@@ -2197,6 +2223,34 @@ $(document).ready(function() {
                 $('#btnPublish').on('click', function(e) {
                         e.preventDefault(); 
                         e.stopPropagation();
+                        var progress = 0; // start at 0%
+                        const max = 100;
+                        $("#progressBar").progressbar({ 
+                            value: 0 
+                            //value:false
+                            });
+
+                        $("#progressBar").css({ 'background-color': 'orange' });
+                        // $("#progressbar > div").css("background", "green");
+                       // $("#progressbar > div").css("background", "red");
+                         //$("#progressbar > .ui-progressbar").css("background", "red repeat-x !important");
+                         
+                           // $("#progressbar .ui-progressbar-label").css("color", "red");
+                        
+                            setInterval(function() {
+                                 let $bar = $("#progressbar .ui-progressbar-value");
+                                  $bar.css("background-color", "green");
+
+                               // $("#progressbar .ui-progressbar").css({ 'background-color': 'green' });
+                            // $("#progressbar .ui-progressbar-value").css("background-color", "blue repeat-x !important");
+                            progress += 5; // increment by 5%
+                            $("#progressBar").progressbar("value", progress);
+                           
+                            if (progress >= max) {
+                                clearInterval(intervalId); // stop when complete
+                            }
+                            }, 250); // update every 200ms
+                    progress += 5;
                 //alert('btnPublish' );
                   // $("#btnEditSchemaFields").removeClass("fake-disabled-button");
                                var MessageSucess=  $("#publishdiv #lblPublishMessageSucess");
@@ -2236,6 +2290,11 @@ $(document).ready(function() {
                                                     //alert(response.error);
                                                      // alert(response.message);
                                                 publishSchemaForm.css('display', 'none');
+                                              // if (progress > 100) {
+                                              //     alert("Progress value exceeded 100%. Capping it at 100%.");
+                                              //     progress = 100 // cap at 100%
+                                              //       $("#progressBar").progressbar("value", progress);
+                                              //     }
                                                 if (response == true) {
                                                     //alert("sucess"+ response + MessageSucess);
                                                       MessageSucess.css('display', 'none');
