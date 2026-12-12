@@ -811,7 +811,28 @@ namespace DynamicContentApp.Controllers
         }
 
 
+        
+            [HttpGet]
+        //[HttpGet("Index/{SchemaID}")]
+        public IActionResult GetMediaImageUrl(string MediaAssetID, string CurrentLanguageID, int CurrentVersionID)
+        {
 
+            MediaModel mediaModel = new MediaModel();
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            List<MediaModel> SchemaModellist = dynamicContentDAL.GetMediaImageUrl(MediaAssetID, CurrentLanguageID, CurrentVersionID);
+
+            if (SchemaModellist != null && SchemaModellist.Count > 0)
+            {
+                foreach (MediaModel item in SchemaModellist)
+                {
+                    mediaModel.ID = item.ID;
+                    mediaModel.MediaUrl = item.MediaUrl;
+                }
+            }
+           // mediaModel.ID = MediaAssetID;
+           // mediaModel.MediaUrl = "/UniversalCMS/Media/Icon/FolderIcon/Icon_Folder.png?assetItemID=0AD4EC76-B261-4E68-BF29-F2AF09D95ADC&assetItemFieldID=5676200E-321A-40E0-A36C-6DC4F5DF7E53&schemaFieldID=BB07F1FC-8F63-47BA-83FE-C60E60D115E4";
+            return Ok(mediaModel);
+        }
 
         [HttpGet]
         //[HttpGet("Index/{SchemaID}")]

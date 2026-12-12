@@ -139,6 +139,16 @@
 
 
     }
+    public class MediaModel
+    {
+        public string? ID { get; set; }
+        public string? MediaUrl { get; set; }
+
+       
+
+
+
+    }
     public class VersionModel
     {
         public string? ID { get; set; }

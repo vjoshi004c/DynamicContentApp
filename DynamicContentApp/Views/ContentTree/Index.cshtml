@@ -3681,7 +3681,8 @@ $(document).ready(function() {
 
                                   let mediaID ='';
                                          let mediaPath='';
-                          if(assetFieldValue.includes("MEDIA::"))
+                             let mediaimageurl = '';
+                             if(assetFieldValue.includes("MEDIA::"))
                                      {
                                                    let assetFieldValueNew= assetFieldValue.replace("MEDIA::", "");
                                         
@@ -3690,6 +3691,15 @@ $(document).ready(function() {
 
                                              mediaID = parts[0];  // "apple"
                                              mediaPath = parts[1];
+
+                                             const $hdn_CurrentLanguage_ID = $('#hdn_CurrentLanguage_ID');
+                                                const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
+                                                //$hdn_CurrentLanguage_Text.val()
+                                                //$hdn_CurrentVersion_Text.val()
+                                                //alert("mediaID" + mediaID + " language " + $hdn_CurrentLanguage_ID.val() + " version " + $hdn_CurrentVersion_ID.val());
+                        mediaimageurl = getImageUrl(mediaID, $hdn_CurrentLanguage_ID.val(), $hdn_CurrentVersion_ID.val());
+                                              //alert("mediaimageurl" + mediaimageurl);
+                                              //mediaimageurl = '/UniversalCMS/Media/Icon/FolderIcon/Icon_Folder.png?assetItemID=0AD4EC76-B261-4E68-BF29-F2AF09D95ADC&assetItemFieldID=5676200E-321A-40E0-A36C-6DC4F5DF7E53&schemaFieldID=BB07F1FC-8F63-47BA-83FE-C60E60D115E4';
 
                                              //alert(assetFieldValueNew +' ' + linkID +' ' +linkPath )
                                              //$('#'+htmlid).val(linkPath)
@@ -3717,8 +3727,20 @@ $(document).ready(function() {
                              const SchemaSpanMediaDiv_MediaRaw = $('<div>').attr({ style: 'padding:0em;width:100%',});
                                 const AssetFieldHtmlb_MediaRaw = $('<input>').attr({ type: 'text', schemaFieldID:schemaFieldID, assetFieldID:assetFieldID, id:htmlrawid, tag:'component', value:assetFieldValue, name: 'AssetFieldSingleValue',placeholder: 'Raw value of media file' , style:'width:100%;font-size:8px;background-color:#f4f4f4;'});
                             SchemaSpanMediaDiv_MediaRaw.append(AssetFieldHtmlb_MediaRaw);
+                            const SchemaSpanMediaDiv_MediaImageUrl = $('<div>').attr({ style: 'padding:0em;width:100%;background-color:#faf1eb !important;',});
+                            var MediaImage = $('<img>').attr({
+                                    src: mediaimageurl, // Image source
+                                    alt: 'Media Image',               // Alt text
+                                    title: 'Image of selected media asset',                 // Title attribute
+                                    width: '200',                            // Width in pixels
+                                    height: '200'  
+                                    
+                                });
+                        MediaImage.attr('style', 'padding: 25px;'); 
+                                 SchemaSpanMediaDiv_MediaImageUrl.append(MediaImage);
                             
                                 form.append(SchemaSpanMediaDiv_MediaRaw);
+                                form.append(SchemaSpanMediaDiv_MediaImageUrl);
 
                                         AssetFieldHtmlb_MediaInsert.on("click", function () {
                                                                                 //alert("inside AssetFieldHtmlb_MediaInsert");
@@ -4026,6 +4048,37 @@ $(document).ready(function() {
     if (typeof str !== "string") return "";
     //alert("htmlEncode" + str);
     return $('<div/>').text(str).html();
+}
+function getImageUrl(mediaID, languageID, versionID) {
+
+            var result='test meida image url' +mediaID;
+
+            //alert("getImageUrl" + mediaID + " " + languageID + " " + versionID);
+            $.ajax({
+                type: "GET",
+                 url: "/ContentTree/GetMediaImageUrl", // PageName/MethodName
+                //data: JSON.stringify(requestData),
+                data: { MediaAssetID: mediaID, CurrentLanguageID:languageID, CurrentVersionID :versionID},
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                     //alert("success");
+                     //alert("Success:", response);
+            
+                       //RecordCount= response.length;
+                         //alert("response.MediaImageUrl: " + response.mediaUrl);
+                          result= response.mediaUrl;
+                      //$.each(response, function(index, record) {
+                                     // $("#editSchemaForm #txtSchemaID").val(record.id);
+                       //  });
+                     },
+                 error: function (xhr, status, error) {
+                        console.error("Error occurred:", error);
+                         alert("Error occurred:" + error);
+                    }
+                });
+            return result;
 }
 
 // Decode HTML entities back to normal text

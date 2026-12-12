@@ -1434,7 +1434,54 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
        }
+        public List<MediaModel> GetMediaImageUrl(string MediaAssetID, string CurrentLanguageID, int CurrentVersionID)
+        {
 
+
+
+            SqlConnection con = null;
+            DataSet ds = null;
+            List<MediaModel> custlist = null;
+            try
+            {
+                custlist = new List<MediaModel>();
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_media", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@ID", MediaAssetID );
+                //cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                //cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
+                cmd.Parameters.AddWithValue("@Query", 1);
+                con.Open();
+                SqlDataAdapter da = new SqlDataAdapter();
+                da.SelectCommand = cmd;
+                ds = new DataSet();
+                da.Fill(ds);
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    MediaModel cobj = new MediaModel();
+                    cobj.ID = ds.Tables[0].Rows[i]["ID"].ToString();
+                    cobj.MediaUrl = ds.Tables[0].Rows[i]["MediaUrl"].ToString();
+                    
+                    custlist.Add(cobj);
+                }
+
+
+
+
+                return custlist;
+
+            }
+            catch (Exception ex)
+            {
+
+                return custlist;
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
         public List<SchemaModel> GetSchema(string SchemaID, string CurrentLanguageID, string CurrentVersionID)
         {
 
