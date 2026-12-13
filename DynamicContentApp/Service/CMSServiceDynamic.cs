@@ -1087,11 +1087,26 @@ namespace DynamicContentApp.Service
             }
             
             HomeViewModel.ViewContent = htmlContentMaster.ToString();
+            if (!String.IsNullOrEmpty(HomeViewModel.WebsiteRootPath))
+            {
+                HomeViewModel.ViewContent = GetPageContent(htmlContentMaster.ToString(), HomeViewModel.WebsiteRootPath);
+            }
+            else
+            {
+                HomeViewModel.ViewContent = htmlContentMaster.ToString();
+            }
+
             if (!isContentDeliveryError)
             {
                 SavePageEntireHtmlInDatabase(HomeViewModel);
             }
 
+        }
+        public string GetPageContent(string htmlContentMaster, string WebsiteRootPath)
+        {
+            string htmlfinalcontent = string.Empty;
+            htmlfinalcontent = htmlContentMaster.Replace(WebsiteRootPath, string.Empty);
+            return htmlfinalcontent;
         }
         public void IfModeIsContentDelivery(HomeViewModel HomeViewModel, string CurrentLanguageID, string CurrentVersionID)
         {

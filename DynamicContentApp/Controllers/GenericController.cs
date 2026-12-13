@@ -90,6 +90,7 @@ namespace DynamicContentApp.Controllers
                 {
                     if (fullhostname.ToLower() == item.HostName.ToLower())
                     {
+                        HomeViewModel.WebsiteRootPath = item.RootItem;
                         if (restPath != string.Empty  )
                         {
                             if (restPath != "/")
@@ -118,6 +119,7 @@ namespace DynamicContentApp.Controllers
                 }
                 HomeViewModel.BrowserUrl = newUrl;
                 HomeViewModel.BrowserInternalAssetPath = newInternalAssetPath;
+                
                 _cmsService.IfModeIsContentDelivery(HomeViewModel, CurrentLanguageID, CurrentVersionID);
             }
             if (_options.ApplicationMode.ToUpper() == ApplicationMode.CONTENT_MANAGEMENT.ToString())

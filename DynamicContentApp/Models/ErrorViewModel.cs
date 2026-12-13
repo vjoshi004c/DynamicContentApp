@@ -17,6 +17,8 @@ namespace DynamicContentApp.Models
         public string?ErrorContent { get; set; }
         public string? BrowserInternalAssetPath { get; set; }
 
+        public string? WebsiteRootPath { get; set; }
+
 
     }
 
