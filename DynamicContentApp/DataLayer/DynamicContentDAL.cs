@@ -1235,7 +1235,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public List<SchemaFieldType> GetDropdownData(string SchemaFieldID)
+        public List<SchemaFieldType> GetDropdownData(string SchemaFieldID, string CurrentLanguageID, string CurrentVersionID)
         {
 
 
@@ -1251,6 +1251,8 @@ namespace DynamicContentApp.DataLayer
                 cmd.Parameters.AddWithValue("@ID", SchemaFieldID);
                 cmd.Parameters.AddWithValue("@FieldName", "");
                 cmd.Parameters.AddWithValue("@FieldType", "");
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", CurrentLanguageID);
+                cmd.Parameters.AddWithValue("@CurrentVersionID", CurrentVersionID);
                 cmd.Parameters.AddWithValue("@Query", 6);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
@@ -1639,7 +1641,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public bool InsertPageContent(string PageUrl, string PageContent)
+        public bool InsertPageContent(string PageUrl, string PageContent, string WebsiteLanguageID)
         {
             SqlConnection con = null;
             //string result = "";
@@ -1651,6 +1653,7 @@ namespace DynamicContentApp.DataLayer
 
                 cmd.Parameters.AddWithValue("@PageUrl", PageUrl);
                 cmd.Parameters.AddWithValue("@PageContent", PageContent);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", WebsiteLanguageID);
 
                 con.Open();
 
@@ -1668,7 +1671,7 @@ namespace DynamicContentApp.DataLayer
             }
         }
 
-        public bool UpdatePageContent(string PageUrl, string PageContent)
+        public bool UpdatePageContent(string PageUrl, string PageContent, string WebsiteLanguageID)
         {
             SqlConnection con = null;
             //string result = "";
@@ -1679,6 +1682,7 @@ namespace DynamicContentApp.DataLayer
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PageUrl", PageUrl);
                 cmd.Parameters.AddWithValue("@PageContent", PageContent);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", WebsiteLanguageID);
 
                 con.Open();
                 cmd.ExecuteScalar();
@@ -1699,7 +1703,7 @@ namespace DynamicContentApp.DataLayer
 
 
 
-        public List<DynamicContentModel> GetPageContent(string PageUrl)
+        public List<DynamicContentModel> GetPageContent(string PageUrl, string WebsiteLanguageID)
         {
 
            
@@ -1713,6 +1717,7 @@ namespace DynamicContentApp.DataLayer
                 SqlCommand cmd = new SqlCommand("dca_get_page_content", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PageUrl", PageUrl);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", WebsiteLanguageID);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();
                 da.SelectCommand = cmd;
@@ -2162,7 +2167,7 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
-        public List<PublishQueue> GetAssetInPublishQueue(string PublishAssetPagePath)
+        public List<PublishQueue> GetAssetInPublishQueue(string PublishAssetPagePath, string LanguageID)
         {
 
 
@@ -2180,6 +2185,7 @@ namespace DynamicContentApp.DataLayer
                 cmd.Parameters.AddWithValue("@PublishAssetPath", string.Empty);
                 cmd.Parameters.AddWithValue("@PublishAssetPageID", string.Empty);
                 cmd.Parameters.AddWithValue("@PublishAssetPagePath", PublishAssetPagePath);
+                cmd.Parameters.AddWithValue("@CurrentLanguageID", LanguageID);
                 cmd.Parameters.AddWithValue("@Query",4);
                 con.Open();
                 SqlDataAdapter da = new SqlDataAdapter();

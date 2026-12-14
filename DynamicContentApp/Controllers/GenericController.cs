@@ -86,10 +86,25 @@ namespace DynamicContentApp.Controllers
             {
                 string newUrl = string.Empty;
                 string newInternalAssetPath = string.Empty;
+                string languagecode = string.Empty;
                 foreach (var item in WebSiteModels)
                 {
                     if (fullhostname.ToLower() == item.HostName.ToLower())
                     {
+                        HomeViewModel.WebsiteLanguageCode = item.Language;
+
+                        if (HomeViewModel.WebsiteLanguageCode == "en-US")
+                        {
+                            HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
+                            //HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
+                        }
+                        else if (HomeViewModel.WebsiteLanguageCode == "es-ES")
+                        {
+                            HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
+                        }
+                               
+                                  //  HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23"; // Default to English{ 
+                       // HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
                         HomeViewModel.WebsiteRootPath = item.RootItem;
                         if (restPath != string.Empty  )
                         {
@@ -152,8 +167,8 @@ namespace DynamicContentApp.Controllers
                 }
                 // await _cmsService.IfModeIsContentManagement(HomeViewModel, false, PageItemID );
                 CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration, _inMemoryProvider);
-
-                await CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, PageItemID, CurrentLanguageID, CurrentVersionID);
+                await CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, true, PageItemID, CurrentLanguageID, CurrentVersionID);
+                //await CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, PageItemID, CurrentLanguageID, CurrentVersionID);
             }
 
             if (String.IsNullOrEmpty(HomeViewModel.ViewContent))
@@ -204,7 +219,7 @@ namespace DynamicContentApp.Controllers
                         }
                         if (fieldItem.FieldName == "SiteName")
                         {
-                            websiteModel1.Language = fieldItem.AssetFieldValue;
+                            websiteModel1.SiteName = fieldItem.AssetFieldValue;
                         }
 
                         

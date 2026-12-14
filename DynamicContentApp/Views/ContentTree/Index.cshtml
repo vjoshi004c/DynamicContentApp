@@ -1292,7 +1292,7 @@ $(document).ready(function() {
 
     // Output the result
     console.log(selectedValues); 
-    $('#txtSelectedLanguageValues').val(selectedValues.length ? selectedValues.join(', ') : '');
+    $('#txtSelectedLanguageValues').val(selectedValues.length ? selectedValues.join(',') : '');
   });
 });
 </script>
@@ -4120,12 +4120,14 @@ let resultnew = [];
 
       function getDropdownData(optionsData, schemaFieldID) {
         //alert("getDropdownData" + assetFieldID);
+            const $hdn_CurrentLanguage_ID = $('#hdn_CurrentLanguage_ID');
+             const $hdn_CurrentVersion_ID = $('#hdn_CurrentVersion_ID');
 
         $.ajax({
             type: "GET",
             url: "/ContentTree/GetDropdownData", // PageName/MethodName
             //data: JSON.stringify(requestData),
-            data: { SchemaFieldID: schemaFieldID },
+                    data: { SchemaFieldID: schemaFieldID, CurrentLanguageID: $hdn_CurrentLanguage_ID.val(), CurrentVersionID: $hdn_CurrentVersion_ID.val() },
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             async: false,

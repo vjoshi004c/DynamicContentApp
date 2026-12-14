@@ -1052,13 +1052,13 @@ namespace DynamicContentApp.Controllers
 
         [HttpGet]
         //[HttpGet("Index/{SchemaID}")]
-        public IActionResult GetDropdownData(string SchemaFieldID)
+        public IActionResult GetDropdownData(string SchemaFieldID, string CurrentLanguageID, string CurrentVersionID)
         {
 
             // string SchemaID = "4FDB8DDB-C19C-4DCA-AD64-5C2A52F969DE";
 
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
-            List<SchemaFieldType> SchemaFieldTypeList = dynamicContentDAL.GetDropdownData(SchemaFieldID);
+            List<SchemaFieldType> SchemaFieldTypeList = dynamicContentDAL.GetDropdownData(SchemaFieldID, CurrentLanguageID, CurrentVersionID);
             if (SchemaFieldTypeList != null && SchemaFieldTypeList.Count == 0)
             {
 

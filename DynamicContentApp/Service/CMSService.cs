@@ -93,8 +93,8 @@ namespace DynamicContentApp.Service
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
 
-           
-            List<PublishQueue> PublishQueuelist = dynamicContentDAL.GetAssetInPublishQueue(HomeViewModel.BrowserInternalAssetPath);
+
+            List<PublishQueue> PublishQueuelist = dynamicContentDAL.GetAssetInPublishQueue(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.WebsiteLanguageID);
             if (PublishQueuelist != null && PublishQueuelist.Count == 0)
             {
 
@@ -107,7 +107,7 @@ namespace DynamicContentApp.Service
                 //    CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration);
                 //    CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3);
                 //}
-                List<DynamicContentModel> DynamicContentlistNew = dynamicContentDAL.GetPageContent(!String.IsNullOrEmpty(HomeViewModel.BrowserInternalAssetPath) ? HomeViewModel.BrowserInternalAssetPath : string.Empty);
+                List<DynamicContentModel> DynamicContentlistNew = dynamicContentDAL.GetPageContent(!String.IsNullOrEmpty(HomeViewModel.BrowserInternalAssetPath) ? HomeViewModel.BrowserInternalAssetPath : string.Empty, HomeViewModel.WebsiteLanguageID);
                 if (DynamicContentlistNew != null && DynamicContentlistNew.Count > 0)
                 {
                     HomeViewModel.ViewContent = DynamicContentlistNew[0].PageContent;
@@ -125,8 +125,8 @@ namespace DynamicContentApp.Service
                 HomeViewModel.BrowserUrl = PublishAssetPagePath;
 
                 CMSServiceDynamic CMSServiceDynamic = new CMSServiceDynamic(null, _viewRenderService, _controllerRenderService, _options, _configuration, _inMemoryProvider);
-
-                 CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3,CurrentLanguageID, CurrentVersionID);
+                CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3, HomeViewModel.WebsiteLanguageID, CurrentVersionID);
+               // CMSServiceDynamic.IfModeIsContentManagement(HomeViewModel, false, 3,CurrentLanguageID, CurrentVersionID);
                 foreach (var itempsc in PublishQueuelist)
                 {
                     SchemaDeleteModel schemaDeleteModel = dynamicContentDAL.DeleteAssetInPublishQueue(itempsc.ID);
@@ -142,14 +142,14 @@ namespace DynamicContentApp.Service
         {
 
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
-            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(HomeViewModel.BrowserInternalAssetPath);
+            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.WebsiteLanguageID);
             if (DynamicContentlist != null && DynamicContentlist.Count == 0)
             {
-                dynamicContentDAL.InsertPageContent(HomeViewModel.BrowserUrl, HomeViewModel.ViewContent);
+                dynamicContentDAL.InsertPageContent(HomeViewModel.BrowserUrl, HomeViewModel.ViewContent, HomeViewModel.WebsiteLanguageID);
             }
             else
             {
-                dynamicContentDAL.UpdatePageContent(HomeViewModel.BrowserUrl, HomeViewModel.ViewContent);
+                dynamicContentDAL.UpdatePageContent(HomeViewModel.BrowserUrl, HomeViewModel.ViewContent, HomeViewModel.WebsiteLanguageID);
             }
         }
     }

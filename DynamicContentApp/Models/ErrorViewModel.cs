@@ -18,6 +18,8 @@ namespace DynamicContentApp.Models
         public string? BrowserInternalAssetPath { get; set; }
 
         public string? WebsiteRootPath { get; set; }
+        public string? WebsiteLanguageCode { get; set; }
+        public string? WebsiteLanguageID { get; set; }
 
 
     }

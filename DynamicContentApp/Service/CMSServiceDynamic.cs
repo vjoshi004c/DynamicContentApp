@@ -1087,17 +1087,21 @@ namespace DynamicContentApp.Service
             }
             
             HomeViewModel.ViewContent = htmlContentMaster.ToString();
-            if (!String.IsNullOrEmpty(HomeViewModel.WebsiteRootPath))
-            {
-                HomeViewModel.ViewContent = GetPageContent(htmlContentMaster.ToString(), HomeViewModel.WebsiteRootPath);
-            }
-            else
-            {
-                HomeViewModel.ViewContent = htmlContentMaster.ToString();
-            }
+            //if (!String.IsNullOrEmpty(HomeViewModel.WebsiteRootPath))
+            //{
+            //    HomeViewModel.ViewContent = GetPageContent(htmlContentMaster.ToString(), HomeViewModel.WebsiteRootPath);
+            //}
+            //else
+            //{
+            //    HomeViewModel.ViewContent = htmlContentMaster.ToString();
+            //}
 
             if (!isContentDeliveryError)
             {
+                if (!String.IsNullOrEmpty(HomeViewModel.WebsiteRootPath))
+                {
+                    HomeViewModel.ViewContent = GetPageContent(htmlContentMaster.ToString(), HomeViewModel.WebsiteRootPath);
+                }
                 SavePageEntireHtmlInDatabase(HomeViewModel);
             }
 
@@ -1112,7 +1116,7 @@ namespace DynamicContentApp.Service
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
 
-            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(!String.IsNullOrEmpty(HomeViewModel.BrowserUrl) ? HomeViewModel.BrowserUrl : string.Empty);
+            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(!String.IsNullOrEmpty(HomeViewModel.BrowserUrl) ? HomeViewModel.BrowserUrl : string.Empty, HomeViewModel.WebsiteLanguageID);
             if (DynamicContentlist != null && DynamicContentlist.Count > 0)
             {
                 HomeViewModel.ViewContent = DynamicContentlist[0].PageContent;
@@ -1121,14 +1125,14 @@ namespace DynamicContentApp.Service
         public void SavePageEntireHtmlInDatabase(HomeViewModel HomeViewModel)
         {
             DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
-            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(HomeViewModel.BrowserInternalAssetPath);
+            List<DynamicContentModel> DynamicContentlist = dynamicContentDAL.GetPageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.WebsiteLanguageID);
             if (DynamicContentlist != null && DynamicContentlist.Count == 0)
             {
-                dynamicContentDAL.InsertPageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.ViewContent);
+                dynamicContentDAL.InsertPageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.ViewContent, HomeViewModel.WebsiteLanguageID);
             }
             else
             {
-                dynamicContentDAL.UpdatePageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.ViewContent);
+                dynamicContentDAL.UpdatePageContent(HomeViewModel.BrowserInternalAssetPath, HomeViewModel.ViewContent, HomeViewModel.WebsiteLanguageID);
             }
         }
     }

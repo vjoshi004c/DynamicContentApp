@@ -53,7 +53,7 @@
                                      @if (item.MenuItemTitle != null || !string.IsNullOrEmpty(item.MenuItemTitle))
                                      {
                                      
-                                     <li class="nav-item"><a class="nav-link" href="@item.MenuItemLink">
+                                     <li class="nav-item"><a class="nav-link" href="@item.MenuItemLink.AssetPath">
                                          @item.MenuItemTitle
                                          </a></li>
                                      }
