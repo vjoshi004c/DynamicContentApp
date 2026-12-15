@@ -12,3 +12,10 @@
 12. dynamically geneate form based on form view and selected fiels property from cms 
 13 submt form and save on separate table in mast and details with each fiels and it's data as row and linked with form id 
 14workflow process- add draft/review/approval workflow and linked with asset item to edit/view or publish access
+
+TO Task in vms unervisal cms 
+
+1. duplicate having issue now 
+2. pull language id based on code at cd level flow -rightnow it is hardcoded for en and es 
+3. component presenadation -- to move item up and down with order 
+4. while publish item used on other item which ahs no master page -- how to publish related site pages for it 
