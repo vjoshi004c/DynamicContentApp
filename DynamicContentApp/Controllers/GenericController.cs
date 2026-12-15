@@ -37,7 +37,24 @@ namespace DynamicContentApp.Controllers
             _configuration = configuration;
             _inMemoryProvider = inMemoryProvider;
         }
+        public string GetLanguagesIdByCode(string LanguageCode)
+        {
 
+            string LanguageID = string.Empty;
+
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            List<LanguageModel> LanguageList = dynamicContentDAL.GetLanguagesIdByCode(LanguageCode);
+            if (LanguageList != null && LanguageList.Count > 0)
+            {
+                foreach (LanguageModel item in LanguageList)
+                {
+                    LanguageID = item.ID;
+                    
+                }
+            }
+          
+            return LanguageID;
+        }
         [HttpGet]
         public async Task<IActionResult> Start()
         {
@@ -92,16 +109,17 @@ namespace DynamicContentApp.Controllers
                     if (fullhostname.ToLower() == item.HostName.ToLower())
                     {
                         HomeViewModel.WebsiteLanguageCode = item.Language;
+                        HomeViewModel.WebsiteLanguageID = GetLanguagesIdByCode(item.Language);
 
-                        if (HomeViewModel.WebsiteLanguageCode == "en-US")
-                        {
-                            HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
-                            //HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
-                        }
-                        else if (HomeViewModel.WebsiteLanguageCode == "es-ES")
-                        {
-                            HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
-                        }
+                        //if (HomeViewModel.WebsiteLanguageCode == "en-US")
+                        //{
+                        //    HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
+                        //    //HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
+                        //}
+                        //else if (HomeViewModel.WebsiteLanguageCode == "es-ES")
+                        //{
+                        //    HomeViewModel.WebsiteLanguageID = "D30C8FA2-3680-4080-BEA1-59222A625F26";
+                        //}
                                
                                   //  HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23"; // Default to English{ 
                        // HomeViewModel.WebsiteLanguageID = "ABA8A444-C2F0-4EF5-AD74-A7CDB1D90C23";
@@ -200,8 +218,8 @@ namespace DynamicContentApp.Controllers
                     WebSiteFinalModel websiteModel1 = new WebSiteFinalModel();
                     foreach (WebSiteFieldModel fieldItem in WebSiteFieldModelList)
                     {
-                        
-                        if(fieldItem.FieldName == "HostName")
+                        websiteModel1.ID = fieldItem.AssetItemID;
+                        if (fieldItem.FieldName == "HostName")
                         {
                             websiteModel1.HostName = fieldItem.AssetFieldValue;
                         }

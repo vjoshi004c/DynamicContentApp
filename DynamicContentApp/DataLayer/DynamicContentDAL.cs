@@ -1049,7 +1049,49 @@ namespace DynamicContentApp.DataLayer
             }
 
         }
+        public List<LanguageModel> GetLanguagesIdByCode(string languageCode)
+        {
 
+
+            SqlConnection con = null;
+            DataSet ds = null;
+            List<LanguageModel> custlist = null;
+            try
+            {
+                custlist = new List<LanguageModel>();
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_languages", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Code", languageCode);
+                cmd.Parameters.AddWithValue("@Query", 3);
+                con.Open();
+                SqlDataAdapter da = new SqlDataAdapter();
+                da.SelectCommand = cmd;
+                ds = new DataSet();
+                da.Fill(ds);
+
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    LanguageModel cobj = new LanguageModel();
+                    cobj.ID = ds.Tables[0].Rows[i]["ID"].ToString();
+                    
+                    custlist.Add(cobj);
+                }
+
+                return custlist;
+
+            }
+            catch (Exception ex)
+            {
+
+                return custlist;
+            }
+            finally
+            {
+                con.Close();
+            }
+
+        }
         public List<VersionModel> GetVersions(string CurrentSelectAssetItem, string CurrentLanguage_ID)
         {
 
