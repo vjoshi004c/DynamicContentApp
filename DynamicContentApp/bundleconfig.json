@@ -1,0 +1,29 @@
+[
+  {
+    "outputFileName": "wwwroot/universalcms/css/cms.min.css",
+    "inputFiles": [
+      "wwwroot/assets/css/common.css"
+      //"wwwroot/css/site.css"
+    ],
+    "minify": {
+      "enabled": true
+    }
+  },
+  {
+    "outputFileName": "wwwroot/universalcms/js/cms.min.js",
+    "inputFiles": [
+      "wwwroot/js/custom/dynamicAssetTypeDropdown.js",
+      "wwwroot/js/custom/dynamicComponents.js",
+      "wwwroot/js/custom/dynamicController.js",
+      "wwwroot/js/custom/dynamicLanguageVersionDropdown.js",
+      "wwwroot/js/custom/dynamicSchemaFields.js",
+      "wwwroot/js/custom/dynamicSchemaPopup.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    }
+  }
+]
+
+//https://www.c-sharpcorner.com/article/a-step-by-step-guide-to-bundling-and-minification-in-asp-net-core
