@@ -1,0 +1,25 @@
+To compress and minify HTML in ASP.NET Core 8, install the WebMarkupMin.AspNetCore8 (or its active successor WebMarkupMin.AspNetCoreLatest) NuGet package and register the middleware in Program.cs.
+(Note: WebMarkupMin.AspNetCore8 has been marked as deprecated in favor of WebMarkupMin.AspNetCoreLatest, though the setup and APIs remain identical for .NET 8.)
+
+1. Install the Package
+
+Run the following command in your project directory via the .NET CLI:
+bash
+dotnet add package WebMarkupMin.AspNetCore8
+Use code with caution.
+(Optional) If you also want to minify inline <style> and <script> blocks inside your HTML, install WebMarkupMin.NUglify:
+bash
+dotnet add package WebMarkupMin.NUglify
+Use code with caution.
+
+2. Configure Services and Middleware (Program.cs)
+
+Register WebMarkupMin in your service container and add app.UseWebMarkupMin() to your HTTP request pipeline before mapping endpoints.
+csharp
+builder.Services.AddWebMarkupMin(opts => {
+    opts.AllowMinificationInDevelopmentEnvironment = true;
+    opts.AllowCompressionInDevelopmentEnvironment = true;
+}).AddHtmlMinification().AddHttpCompression();
+// In your middleware pipeline (before MapControllers / MapRazorPages):
+app.UseWebMarkupMin();
+Use code with caution.

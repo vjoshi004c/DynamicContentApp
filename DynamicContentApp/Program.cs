@@ -4,6 +4,8 @@ using DynamicContentApp.Models;
 using DynamicContentApp.Service;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.Extensions.Options;
+using WebMarkupMin.AspNetCore8;
+using WebMarkupMin.NUglify;
 
 var builder = WebApplication.CreateBuilder(args);
 var applicationMode = builder.Configuration["SystemConfig:ApplicationMode"];
@@ -39,10 +41,36 @@ builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation(options =>
 builder.Services.AddScoped<IViewRenderService, ViewRenderService>();
 builder.Services.AddScoped<IControllerRenderService, ControllerRenderService>();
 builder.Services.AddScoped<ICMSService, CMSService>();
+//**********************
+// To compress and minify HTML -Add following nuget packages 
+//dotnet add package WebMarkupMin.AspNetCore8
+builder.Services.AddWebMarkupMin(opts =>
+{
+    opts.AllowMinificationInDevelopmentEnvironment = true;
+    opts.AllowCompressionInDevelopmentEnvironment = true;
+}).AddHtmlMinification(htmlOpts =>
+{
+    htmlOpts.CssMinifierFactory = new NUglifyCssMinifierFactory();
+    htmlOpts.JsMinifierFactory = new NUglifyJsMinifierFactory();
+}).AddHttpCompression();
+// In your middleware pipeline (before MapControllers / MapRazorPages):
+//builder.Services.AddWebMarkupMin(options =>
+//{
+//    options.AllowMinificationInDevelopmentEnvironment = true; // Set to false if you only want it in Production
+//    options.AllowCompressionInDevelopmentEnvironment = true;
+//})
+//.AddHtmlMinification(options =>
+//{
+//    options.MinificationSettings.RemoveRedundantAttributes = true;
+//    options.MinificationSettings.RemoveHttpProtocolFromAttributes = true;
+//    options.MinificationSettings.RemoveHttpsProtocolFromAttributes = true;
+//})
+//.AddHttpCompression();
 
-
+//*******************************
 
 var app = builder.Build();
+
 // 1. Create a rewrite options object
 var options = new RewriteOptions();
 
@@ -199,6 +227,7 @@ app.UseSession(); //Enable session middleware (must be after UseRouting and befo
 
 
 app.UseAuthorization();
+app.UseWebMarkupMin();
 
 app.MapControllerRoute(
     name: "default",
