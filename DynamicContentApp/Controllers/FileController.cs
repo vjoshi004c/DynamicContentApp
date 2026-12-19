@@ -76,7 +76,8 @@ namespace DynamicContentApp.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { message = $"Server error processing file: {ex.Message}" });
+                throw ex;
+                //return Json(new { message = $"Server error processing file: {ex.Message}" });
             }
         }
     }

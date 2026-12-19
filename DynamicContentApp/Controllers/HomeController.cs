@@ -88,7 +88,8 @@ namespace DynamicContentApp.Controllers
             {
                 // Log error in production
                // return new HttpStatusCodeResult(500, "Internal server error: " + ex.Message);
-                return null;
+                //return null;
+                throw ex;
             }
             //return View("~/Views/Home/RenderMedia.cshtml");
         }
@@ -115,6 +116,7 @@ namespace DynamicContentApp.Controllers
 
         public IActionResult DesktopMain()
         {
+            _logger.LogInformation("Desktop main page requested at {Utc}", DateTime.UtcNow);
             ViewData["CurrnetDomainUrl"] = _options.CurrnetDomainUrl; //"http://localhost:5287";
             ViewData["SelectedLayout"] = "_MasterLoginDesktop";
             return View("~/Views/Home/DesktopMain.cshtml");

@@ -77,7 +77,8 @@ namespace DynamicContentApp.Controllers
             }
             catch (Exception ex)
             {
-                return Ok(false);
+                throw ex;
+                //return Ok(false);
             }
 
         }
@@ -98,7 +99,8 @@ namespace DynamicContentApp.Controllers
             }
             catch (Exception ex)
             {
-                return Ok(false);
+                throw ex;
+                //return Ok(false);
             }
 
         }
@@ -119,7 +121,8 @@ namespace DynamicContentApp.Controllers
             }
             catch (Exception ex)
             {
-                return Ok(false);
+                throw ex;
+                //return Ok(false);
             }
 
         }

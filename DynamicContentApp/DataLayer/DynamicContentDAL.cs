@@ -99,7 +99,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -153,7 +154,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -207,8 +209,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -262,7 +264,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);return custlist;
             }
             finally
             {
@@ -314,7 +317,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -366,7 +370,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -398,7 +403,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -435,10 +441,11 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                SchemaDeleteModel.Error = ex.Message.ToString();
-                SchemaDeleteModel.Status = false;
-                SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
-                return SchemaDeleteModel;
+                throw ex;
+                //SchemaDeleteModel.Error = ex.Message.ToString();
+                //SchemaDeleteModel.Status = false;
+                //SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
+                //return SchemaDeleteModel;
             }
             finally
             {
@@ -488,7 +495,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -535,7 +543,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -565,7 +574,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -604,7 +614,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -646,7 +657,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty;
+                throw ex;
+                //return string.Empty;
             }
             finally
             {
@@ -687,7 +699,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty;
+                throw ex;
+                //  return string.Empty;
             }
             finally
             {
@@ -726,7 +739,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty;
+                throw ex;
+                //return string.Empty;
             }
             finally
             {
@@ -766,7 +780,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty;
+                throw ex;
+                //return string.Empty;
             }
             finally
             {
@@ -807,7 +822,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty; 
+                throw ex;
+                //return string.Empty;
             }
             finally
             {
@@ -838,7 +854,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -872,7 +889,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -910,7 +928,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -949,10 +968,11 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                SchemaDeleteModel.Error = ex.Message.ToString();
-                SchemaDeleteModel.Status = false;
-                SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
-                return SchemaDeleteModel;
+                throw ex;
+                //SchemaDeleteModel.Error = ex.Message.ToString();
+                //SchemaDeleteModel.Status = false;
+                //SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
+                //return SchemaDeleteModel;
             }
             finally
             {
@@ -989,10 +1009,11 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                SchemaDeleteModel.Error = ex.Message.ToString();
-                SchemaDeleteModel.Status = false;
-                SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
-                return SchemaDeleteModel;
+                throw ex;
+                //SchemaDeleteModel.Error = ex.Message.ToString();
+                //SchemaDeleteModel.Status = false;
+                //SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
+                //return SchemaDeleteModel;
             }
             finally
             {
@@ -1040,8 +1061,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1084,7 +1105,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1129,8 +1151,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1176,8 +1198,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1222,8 +1244,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1269,8 +1291,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+               // return custlist;
             }
             finally
             {
@@ -1316,8 +1338,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1364,8 +1386,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1413,8 +1435,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1470,8 +1492,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1518,8 +1540,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1584,8 +1606,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1640,8 +1662,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+               // return custlist;
             }
             finally
             {
@@ -1676,7 +1698,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -1705,7 +1728,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+               // return false;
             }
             finally
             {
@@ -1733,7 +1757,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -1779,8 +1804,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-               
-                return custlist;
+                throw ex;
+               // return custlist;
             }
             finally
             {
@@ -1830,14 +1855,14 @@ namespace DynamicContentApp.DataLayer
 
                     custlist.Add(cobj);
                 }
-
+               
                 return custlist;
 
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -1878,7 +1903,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty;
+                throw ex;
+               // return string.Empty;
             }
             finally
             {
@@ -1926,8 +1952,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+               // return custlist;
             }
             finally
             {
@@ -1969,8 +1995,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+               // return custlist;
             }
             finally
             {
@@ -2014,8 +2040,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -2049,7 +2075,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -2076,7 +2103,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+               // return false;
             }
             finally
             {
@@ -2120,8 +2148,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-
-                return custlist;
+                throw ex;
+                //return custlist;
             }
             finally
             {
@@ -2148,7 +2176,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return false;
             }
             finally
             {
@@ -2175,7 +2204,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -2202,7 +2232,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return false;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -2252,7 +2283,8 @@ namespace DynamicContentApp.DataLayer
             catch (Exception ex)
             {
 
-                return custlist;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -2297,7 +2329,8 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                return string.Empty ;
+                throw ex;
+                //return Ok(false);
             }
             finally
             {
@@ -2333,10 +2366,11 @@ namespace DynamicContentApp.DataLayer
             }
             catch (Exception ex)
             {
-                SchemaDeleteModel.Error = ex.Message.ToString();
-                SchemaDeleteModel.Status = false;
-                SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
-                return SchemaDeleteModel;
+                throw ex;
+                //SchemaDeleteModel.Error = ex.Message.ToString();
+                //SchemaDeleteModel.Status = false;
+                //SchemaDeleteModel.Message = "Opps! Error while deleting schema.";
+                //return SchemaDeleteModel;
             }
             finally
             {

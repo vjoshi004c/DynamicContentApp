@@ -2,6 +2,10 @@ using DynamicContentApp.Controllers;
 using DynamicContentApp.DataLayer;
 using DynamicContentApp.Models;
 using DynamicContentApp.Service;
+using log4net;
+using log4net.Config;
+using log4net.Repository.Hierarchy;
+using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.Extensions.Options;
 using WebMarkupMin.AspNetCore8;
@@ -10,7 +14,8 @@ using WebMarkupMin.NUglify;
 var builder = WebApplication.CreateBuilder(args);
 var applicationMode = builder.Configuration["SystemConfig:ApplicationMode"];
 
-
+builder.Logging.ClearProviders();          // optional: log4net only
+builder.Logging.AddLog4Net("log4net.config");
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.Configure<SystemConfigOptions>(builder.Configuration.GetSection(SystemConfigOptions.SystemConfig));
@@ -79,6 +84,8 @@ var options = new RewriteOptions();
 // 2. Add a custom rule to exclude static files and rewrite the rest
 options.Add(context =>
 {
+   
+    app.Logger.LogInformation("Application routing  starting... at {Utc} requeste url {URL}", DateTime.UtcNow, context.HttpContext.Request.GetDisplayUrl());
     var request = context.HttpContext.Request;
     var path = request.Path.Value;
     path = path?.ToUpper();
@@ -170,6 +177,7 @@ options.Add(context =>
             // context.HttpContext.Request.Path = "/home/login";
         }
         context.Result = RuleResult.SkipRemainingRules;
+        app.Logger.LogInformation("Application routing  ended... at {Utc} requeste url {URL}", DateTime.UtcNow, context.HttpContext.Request.GetDisplayUrl());
     }
     else
     {
@@ -204,7 +212,8 @@ app.UseRewriter(options);
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    //app.UseExceptionHandler("/Home/Error");
+    app.UseDeveloperExceptionPage();
 }
 
 //app.Use(async (context, next) =>

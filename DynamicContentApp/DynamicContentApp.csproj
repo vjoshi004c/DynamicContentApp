@@ -73,6 +73,7 @@
     <PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.31" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="10.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Obfuscar" Version="3.0.0-beta.22">
       <PrivateAssets>all</PrivateAssets>
@@ -80,6 +81,13 @@
     </PackageReference>
     <PackageReference Include="WebMarkupMin.AspNetCore8" Version="2.25.0" />
     <PackageReference Include="WebMarkupMin.NUglify" Version="2.25.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="log4net.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <!--<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>-->
+    </Content>
   </ItemGroup>
   <!--<Target Name="BundlerMinifier" BeforeTargets="BeforeBuild" />-->
   <!--<Target Name="BundlerMinifier" DependsOnTargets="Restore">
