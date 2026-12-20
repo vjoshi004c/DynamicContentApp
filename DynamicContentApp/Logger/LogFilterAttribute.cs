@@ -10,8 +10,12 @@ namespace DynamicContentApp.Logger
 
         public override void OnException(ExceptionContext context)
         {
-            //_logger.InfoFormat("VPM Universal CMS Information--> {Utc}" + " - " + context.Exception.StackTrace, DateTime..ToString());
-            _logger.Error("AVPM Universal CMS Information-->.{Utc}" + DateTime.UtcNow.ToString()+context.Exception.Message);
+            _logger.Error("_________________________________________________________________________________________________________________________________________________________");
+            _logger.Error("AVPM Universal CMS Error Occured-->.{Utc}" + DateTime.UtcNow.ToString() + context.Exception.Message);
+            _logger.Error("AVPM Universal CMS Error Message-->" + context.Exception.Message);
+            _logger.Error("AVPM Universal CMS Error StackTrace-->" + context.Exception.StackTrace);
+            _logger.Error("__________________________________________________________________________________________________________________________________________________________");
+            context.ExceptionHandled = true;
         }
     }
 }

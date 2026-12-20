@@ -20,6 +20,10 @@ var applicationMode = builder.Configuration["SystemConfig:ApplicationMode"];
 
 builder.Logging.ClearProviders();          // optional: log4net only
 builder.Logging.AddLog4Net("log4net.config");
+// Add only a file provider for errors
+
+
+
 
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -80,7 +84,7 @@ builder.Services.AddWebMarkupMin(opts =>
 //*******************************
 
 var app = builder.Build();
-
+//app.Use(new LogFilterAttribute("Microsoft", LogLevel.Error));
 // 1. Create a rewrite options object
 var options = new RewriteOptions();
 
