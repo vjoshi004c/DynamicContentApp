@@ -1,5 +1,6 @@
 using DynamicContentApp.Controllers;
 using DynamicContentApp.DataLayer;
+using DynamicContentApp.Logger;
 using DynamicContentApp.Models;
 using DynamicContentApp.Service;
 using log4net;
@@ -10,12 +11,16 @@ using Microsoft.AspNetCore.Rewrite;
 using Microsoft.Extensions.Options;
 using WebMarkupMin.AspNetCore8;
 using WebMarkupMin.NUglify;
+using DynamicContentApp.Logger;
 
 var builder = WebApplication.CreateBuilder(args);
+//builder.Services.AddExceptionHandler(new GlobalExceptionHandler());
+builder.Services.AddControllersWithViews(p => p.Filters.Add(new LogFilterAttribute()));
 var applicationMode = builder.Configuration["SystemConfig:ApplicationMode"];
 
 builder.Logging.ClearProviders();          // optional: log4net only
 builder.Logging.AddLog4Net("log4net.config");
+
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.Configure<SystemConfigOptions>(builder.Configuration.GetSection(SystemConfigOptions.SystemConfig));
