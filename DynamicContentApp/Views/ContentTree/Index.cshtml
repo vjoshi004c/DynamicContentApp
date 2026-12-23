@@ -5055,7 +5055,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                               // alert("EditAssetFieldComponentDetails" + fieldSchemaIDComponent + ' ' + componentPath + ' ' + linkedAssetItem + ' ' + placeholderPath);
 
                                             //alert("delete component" +componentPathid);
-                                             DeleteAssetFieldComponent(fieldSchemaIDComponent);
+                                             DeleteAssetFieldComponent(fieldSchemaIDComponent, assetItemID);
 
                                 });
 
@@ -5066,8 +5066,8 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
 
 
 
-     function DeleteAssetFieldComponent(assetItemComponentID) {
-            // alert("DeleteAssetFieldComponent" + assetItemComponentID );
+     function DeleteAssetFieldComponent(assetItemComponentID, assetItemID) {
+            // alert("DeleteAssetFieldComponent" + assetItemID );
            
              //    e.preventDefault();
              // e.stopPropagation();
@@ -5082,6 +5082,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                success: function (response) {
                                       //alert(response.status);
                                     if (response.status == true) {
+                                        getAssetComponentDetails('', assetItemID)
                                                 showAlert("Component has been removed from page item successfully.");
                                                  //alert("Component has been removed from page item successfully");     
                                          }
