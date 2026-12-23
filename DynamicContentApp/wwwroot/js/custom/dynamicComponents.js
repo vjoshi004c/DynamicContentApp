@@ -338,6 +338,35 @@ function saveAssetItemComponent(fieldSchemaIDComponent, assetItemID, componentPa
         }
     });
 }
+function SaveComponentSortOrder(fieldSchemaIDComponent, assetItemID, componentPath, linkedAssetItem, placeholderPath, moveOrder) {
+   //alert(fieldSchemaIDComponent + ' ' + assetItemID+ ' '+ componentPath + ' ' + linkedAssetItem + ' ' + placeholderPath);
+    //alert("SaveComponentSortOrder" + fieldSchemaIDComponent +' '+ assetItemID +' '+ moveOrder);
+   // var fieldSchemaID = this.getAttribute('assetItemID');
+    $.ajax({
+        type: "GET",
+        url: "/ContentTree/SaveComponentSortOrder", // PageName/MethodName
+        //data: JSON.stringify(requestData),
+        data: { AssetItemComponentID: fieldSchemaIDComponent, AssetItemID: assetItemID,  ComponentPath: componentPath, LinkedAssetItem: linkedAssetItem, PlaceholderPath: placeholderPath, MoveOrder: moveOrder },
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            if (response == true) {
+                getAssetComponentDetails('', assetItemID)
+                //showAlert("Asset successfully sorting order updated for page component settings.");
+               // alert("Successfully saved:");
+            }
+            else {
+                showAlert("Oops! Error while updating sorting order for page component settings.");
+                //alert("Failed while saving");
+            }
+        },
+        error: function (xhr, status, error) {
+            showAlert("Oops! Error while updating sorting order for page component settings.");
+            console.error("Error occurred:", error);
+            //alert("Error occurred:" + error);
+        }
+    });
+}
 function EditAssetFieldComponentDetails(fieldSchemaIDComponent, componentPath, linkedAssetItem, placeholderPath) {
     
 

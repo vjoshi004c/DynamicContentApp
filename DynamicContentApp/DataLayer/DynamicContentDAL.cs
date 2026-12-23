@@ -411,6 +411,40 @@ namespace DynamicContentApp.DataLayer
                 con.Close();
             }
         }
+        public bool SaveComponentSortOrder(string AssetItemComponentID, string AssetItemID, string ComponentPath, string LinkedAssetItem, string PlaceholderPath, string MoveOrder)
+        {
+            SqlConnection con = null;
+            //string result = "";
+            try
+            {
+                con = new SqlConnection(ConnenctionString);
+                SqlCommand cmd = new SqlCommand("dca_curd_asset_item_components", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@ID", AssetItemComponentID);
+                cmd.Parameters.AddWithValue("@AssetItemID", string.Empty);
+                cmd.Parameters.AddWithValue("@ComponentPath", string.Empty);
+                cmd.Parameters.AddWithValue("@LinkedAssetItem", string.Empty);
+                cmd.Parameters.AddWithValue("@PlaceholderPath", string.Empty);
+                cmd.Parameters.AddWithValue("@MoveOrder", MoveOrder);   
+                cmd.Parameters.AddWithValue("@Query", 6);
+
+                con.Open();
+
+                cmd.ExecuteScalar();
+                // result = cmd.ExecuteScalar().ToString();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+                //return Ok(false);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
 
         public SchemaDeleteModel DeleteAssetComponentDetails(string AssetItemComponentID)
         {

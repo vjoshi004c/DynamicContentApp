@@ -4941,36 +4941,43 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                             var placeholderPath = item.placeholderPath;
 
                            //alert(assetItemComponentID+' '+assetItemID +' '+componentPath +' '+linkedAssetItem +' '+placeholderPath) ;
-                             const ComponentMainSpan = $('<div>').attr({ id:assetItemComponentID, style: 'padding-bottom:0.2em;width:80%', });
+                            const ComponentMainRootSpan = $('<div>').attr({ id:'ComponentMainRootSpan_' + assetItemComponentID, style: 'padding-bottom:0.2em;width:80%', style:'padding:15px;margin-bottom:10px;background-color:#faf1eb !important;border-color:#6F4E37 !important;'});
+                            // const ComponentMainSpan = $('<div>').attr({ id:assetItemComponentID, style: 'padding-bottom:0.2em;width:80%', });
 
                                   const ComponentPathSpan = $('<div>').attr({ id:assetItemComponentID, style: 'padding-bottom:0.2em;width:80%', });
                                    const ComponentPathLabel = $("<label>", {   for: 'ComponentPath',  class: "form-label",  text: 'Component Path (Include component under selected page asset Item)', style:'width:80%;background-color:#e6e6e6;border-color:none; ' });
                                 ComponentPathSpan.append(ComponentPathLabel);
-                                form.append(ComponentPathSpan);
+                                ComponentMainRootSpan.append(ComponentPathSpan);
+                                form.append(ComponentMainRootSpan);
                                 const  ComponentPathTextSpan = $('<div>').attr({ style: 'padding:0em;width:80%',});
                                     const ComponentPathTexteValue = $('<input>').attr({ type: 'text',  id:'ComponentPath_'+ assetItemComponentID, tag:'component', value:componentPath, name: 'ComponentPath',placeholder: 'Enter Component Path' , style:'width:80%;pointer-events: none; opacity: 0.5; '});
                                 ComponentPathTextSpan.append(ComponentPathTexteValue);
-                                form.append(ComponentPathTextSpan);
+                                ComponentMainRootSpan.append(ComponentPathTextSpan);
+                                form.append(ComponentMainRootSpan);
 
 
                                 const ContentPathSpan = $('<div>').attr({ style: 'padding-bottom:0.2em;width:80%', });
                                       const ContentPathLabel = $("<label>", {   for: 'ContentPath',  class: "form-label",  text: 'Content path (Select content asset path associated with Component)', style:'width:80%;background-color:#e6e6e6;border-color:none' });
                                   ContentPathSpan.append(ContentPathLabel);
-                                 form.append(ContentPathSpan);
+                                  ComponentMainRootSpan.append(ContentPathSpan);
+                                 form.append(ComponentMainRootSpan);
                                  const  ContentPathTextSpan = $('<div>').attr({ style: 'padding:0em;width:80%',});
                                          const ContentPathTexteValue = $('<input>').attr({ type: 'text',  id:'ContentPath_'+assetItemComponentID, tag:'component', value:linkedAssetItem, name: 'ContentPath',placeholder: 'Enter Content Path' , style:'width:80%;pointer-events: none; opacity: 0.5; '});
                                   ContentPathTextSpan.append(ContentPathTexteValue);
-                                 form.append(ContentPathTextSpan);
+                                   ComponentMainRootSpan.append(ContentPathTextSpan);
+                                 form.append(ComponentMainRootSpan);
 
 
                                  const PlaceholderPathSpan = $('<div>').attr({ style: 'padding-bottom:0.2em;width:80%', });
                                       const PlaceholderPathLabel = $("<label>", {   for: 'PlaceholderPath',  class: "form-label",  text: 'Placeholder (Select placeholder where component will render)', style:'width:80%;background-color:#e6e6e6;border-color:none' });
                                   PlaceholderPathSpan.append(PlaceholderPathLabel);
-                                  form.append(PlaceholderPathSpan);
+                                   ComponentMainRootSpan.append(ContentPathSpan);
+                                  form.append(ComponentMainRootSpan);
                                   const  PlaceholderPathTextSpan = $('<div>').attr({ style: 'padding:0em;width:80%',});
                                          const PlaceholderPathTexteValue = $('<input>').attr({ type: 'text',  id:'PlaceholderPath_'+assetItemComponentID, tag:'component', value:placeholderPath, name: 'PlaceholderPath',placeholder: 'Enter Placeholder Path' , style:'width:80%;pointer-events: none; opacity: 0.5;'});
                                    PlaceholderPathTextSpan.append(PlaceholderPathTexteValue);
-                                  form.append(PlaceholderPathTextSpan);
+                                   ComponentMainRootSpan.append(PlaceholderPathTextSpan);
+                                  form.append(ComponentMainRootSpan);
 
 
                                   const SaveComponentSpan = $('<div>').attr({ style: 'border-bottom: 2px none #000000;padding-bottom:1.5em;padding-top:1.5em;width:80%', });
@@ -4979,7 +4986,13 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
                                        const DeleteComponentButton = $('<input>').attr({ type: 'button', name:'btnDeleteComponent', assetItemComponentID:assetItemComponentID ,value: 'Delete Component', id:'btnDeleteAssetItemComponent_'+assetItemComponentID,  class:'unfake-disabled-button', style:'margin-left:1em;' });
                                 SaveComponentSpan.append(SaveComponentButton);
                                    SaveComponentSpan.append(DeleteComponentButton);
-                                form.append(SaveComponentSpan);
+                                 
+                                    const UpComponentButton = $('<input>').attr({ type: 'button', name:'btnUpComponent', assetItemComponentID:assetItemComponentID ,value: 'Move Up', id:'btnUpAssetItemComponent_'+assetItemComponentID,  class:'unfake-disabled-button', style:'margin-left:1em;' });
+                                     SaveComponentSpan.append(UpComponentButton);
+                                     const DownComponentButton = $('<input>').attr({ type: 'button', name:'btnDownComponent', assetItemComponentID:assetItemComponentID ,value: 'Move Down', id:'btnDownAssetItemComponent_'+assetItemComponentID,  class:'unfake-disabled-button', style:'margin-left:1em;' });
+                                     SaveComponentSpan.append(DownComponentButton);
+                                       ComponentMainRootSpan.append(SaveComponentSpan);
+                                form.append(ComponentMainRootSpan);
                                  $("#dynamicFormContainer_Edit_AssetFieldComponentDetails").append(form);
 
                                     var editbuttonid = '#btnEditAssetItemComponent_' + assetItemComponentID;
@@ -4997,6 +5010,36 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
 
                                             EditAssetFieldComponentDetails(fieldSchemaIDComponent, componentPath, linkedAssetItem, placeholderPath);
 
+                              });
+                               var ComponentMainRootSpanID = '#ComponentMainRootSpan_' + assetItemComponentID;
+                               $(UpComponentButton).on('click', function(e) {
+
+                                        const fieldSchemaIDComponent = e.target.getAttribute('assetItemComponentID');  
+                                        // alert("UpComponentButton" +fieldSchemaIDComponent +"__" + ComponentMainRootSpanID );
+                                          SaveComponentSortOrder(fieldSchemaIDComponent, assetItemID , '', '','', 'UP');
+                                       
+
+                              });
+
+                              $(DownComponentButton).on('click', function(e) {
+
+                                        const fieldSchemaIDComponent = e.target.getAttribute('assetItemComponentID');  
+                                         //alert("DownComponentButton" +fieldSchemaIDComponent +"__" + ComponentMainRootSpanID ); 
+                                       SaveComponentSortOrder(fieldSchemaIDComponent, assetItemID , '', '','', 'DOWN');
+
+                              });
+
+                              
+                              $(ComponentMainRootSpanID).on('click', function(e) {
+                                  $( "[id^='ComponentMainRootSpan_']" ).each(function() {
+                                         $(this).css("color", "red");
+                                         $(this).css("background-color", "#faf1eb !important;");
+                                        });
+                                        var $element = $(this);
+                                        //alert("insidebtnEditAssetItemComponent"  +ComponentMainRootSpanID);
+                                        $element.css("background-color", "#E3E1E1");
+                                        //$(ComponentMainRootSpanID).css("background-color", "#faf1eb !important;");
+                                        
                               });
                                 var deletebuttonid = '#btnDeleteAssetItemComponent_' + assetItemComponentID;
                                  $(deletebuttonid).on('click', function(e) {

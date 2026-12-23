@@ -402,6 +402,16 @@ namespace DynamicContentApp.Controllers
             if (isInsertSuccess) { return Ok(true);  }
             else { return Ok(false); }
         }
+        public IActionResult SaveComponentSortOrder(string AssetItemComponentID, string AssetItemID, string ComponentPath, string LinkedAssetItem, string PlaceholderPath, string MoveOrder)
+        {
+            ;
+            List<ContentTreeModel> ContentTreeModellist = new List<ContentTreeModel>();
+            //AssetItemComponentID = string.Empty;
+            DynamicContentDAL dynamicContentDAL = new DynamicContentDAL(_logger, _configuration);
+            bool isInsertSuccess = dynamicContentDAL.SaveComponentSortOrder(AssetItemComponentID, AssetItemID, ComponentPath, LinkedAssetItem, PlaceholderPath, MoveOrder);
+            if (isInsertSuccess) { return Ok(true); }
+            else { return Ok(false); }
+        }
         [HttpGet]
         public IActionResult DeleteAssetComponentDetails(string AssetItemComponentID )
         {
