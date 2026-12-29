@@ -1,0 +1,73 @@
+/*body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}*/
+
+.editor-wrapper {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px;
+    background: #f3f3f3;
+    border-bottom: 1px solid #ccc;
+}
+
+    .toolbar button,
+    .toolbar select {
+        padding: 6px 9px;
+        border: 1px solid #bbb;
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .toolbar select {
+        width: 20% !important;
+    }
+        .toolbar button:hover {
+            background: #e8e8e8;
+        }
+
+.editor {
+    min-height: 250px;
+    padding: 15px;
+    outline: none;
+    line-height: 1.6;
+}
+
+    .editor:focus {
+        box-shadow: inset 0 0 0 2px #4d90fe;
+    }
+
+.source-mode {
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    border: 0;
+    outline: none;
+    resize: vertical;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none;
+}
+
+#output {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100px;
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}

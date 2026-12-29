@@ -1094,10 +1094,86 @@ body {font-family: Arial;}
                         <div id="dynamicFormContainer_Edit_AssetFieldComponentDetails"  style="border-style:none; border-width:thin; border-color:darkslategray; padding:2em;display:none;overflow-x: auto;height: 50dvh;"></div>
            
             </div>
+            <div id="HtmlEditorPageDiv"  style="display: none; border-style: solid;border-width:thin; background-color:white;padding:2em;">
+               <form id="editorForm">
+                    <div class="editor-wrapper">
 
-                 
-        
-    </div>
+                        <div class="toolbar">
+                            <button type="button" data-command="bold"><b>B</b></button>
+                            <button type="button" data-command="italic"><i>I</i></button>
+                            <button type="button" data-command="underline"><u>U</u></button>
+
+                            <select id="formatBlock">
+                                <option value="">Format</option>
+                                <option value="p">Paragraph</option>
+                                <option value="h1">Heading 1</option>
+                                <option value="h2">Heading 2</option>
+                                <option value="h3">Heading 3</option>
+                                <option value="blockquote">Quote</option>
+                            </select>
+
+                            <button type="button" data-command="insertUnorderedList">
+                                Bullet List
+                            </button>
+
+                            <button type="button" data-command="insertOrderedList">
+                                Numbered List
+                            </button>
+
+                            <button type="button" id="createLink">
+                                Link
+                            </button>
+
+                            <button type="button" id="insertImage">
+                                Image
+                            </button>
+
+                            <button type="button" data-command="justifyLeft">
+                                Left
+                            </button>
+
+                            <button type="button" data-command="justifyCenter">
+                                Center
+                            </button>
+
+                            <button type="button" data-command="justifyRight">
+                                Right
+                            </button>
+
+                            <button type="button" data-command="undo">
+                                Undo
+                            </button>
+
+                            <button type="button" data-command="redo">
+                                Redo
+                            </button>
+
+                            <button type="button" id="toggleSource">
+                                HTML
+                            </button>
+                        </div>
+
+                        <div id="editor" class="editor" contenteditable="true">
+                            <h1>Welcome</h1>
+                            <p>Start writing your content here...</p>
+                        </div>
+
+                        <textarea id="sourceEditor" class="source-mode hidden"></textarea>
+                    </div>
+
+                    <!-- This field can be submitted to the server -->
+                    <input type="hidden" name="content" id="content">
+
+                    <br>
+
+                    <button type="submit">Save Content</button>
+                </form>
+
+                <h3>Generated HTML</h3>
+                <div id="output"></div>     
+             </div>
+</div>
+
 </div>
 
 <div id="customSuccessFailureModal" class="modal-overlay">
@@ -5830,6 +5906,7 @@ function getVersion(optionsVersionData, currentSelectAssetItem , currentLanguage
 <script src="/js/custom/dynamicComponents.js"></script>
 <script src="/js/custom/dynamicSchemaPopup.js"></script>
 <script src="/js/custom/dynamicLanguageVersionDropdown.js"></script>
+ <script src="/js/custom/dynamicEditor.js"></script>
 <script>
 function openCity(evt, cityName) {
         //alert("openCity");
